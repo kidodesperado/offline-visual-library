@@ -146,7 +146,7 @@ REGISTRY: dict[str, ModelSpec] = {
                 Asset(f"llama-{_LLAMA_TAG}-bin-win-vulkan-x64.zip", 38_599_391,
                       "7eb25d19b6279242eadcd6bca45a1ffb2660b7de7fe074014ae6e2dc739c511f"),
             ),
-            note="llama.cpp for other graphics cards; the app does not use it yet",
+            note="llama.cpp for other graphics cards; the app does not use it",
         ),
     )
 }

@@ -22,7 +22,7 @@ PARTS: tuple[tuple[str, str, str], ...] = (
     ("originals", "Originals", "Your books, pictures and videos in full size. The app never changes or deletes them."),
     ("thumbs", "Small pictures", "What the grid shows. Made again if they are missing."),
     ("database", "Search, tags and descriptions", "The database, with everything you set yourself."),
-    ("models", "Search by meaning and descriptions", "The two AI models. They work without the internet."),
+    ("models", "Search by meaning and descriptions", "The AI models you have downloaded. They work without the internet."),
     ("app", "The app", "The app itself with the programs it needs."),
     ("repair", "Repair files", "Kept so that Repair Library works without the internet."),
     ("backups", "Backups", "Your tags, lists and notes, and the database as it was before updates of the app. Old ones go by themselves."),

@@ -1,0 +1,65 @@
+name: Something does not work
+description: The library does not start, shows an error, or does something wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us. Many messages of the library are explained in [docs/troubleshooting.md](../blob/main/docs/troubleshooting.md); a look there may be quicker than waiting for an answer.
+
+        **Everybody can read this page.** Please do not post pages of books, film stills or game screens of others, not even to show a problem: use the sample pictures, or a picture you made yourself. And look through texts before you paste them: paths can contain your name.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. If the library showed a message, copy its exact words.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: Step by step, if you know. Does it happen every time? Does it happen with the sample pictures, too?
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the library
+      description: It is in the name of the ZIP file you downloaded, for example 0.9.0.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows
+      description: "Settings > System > About, for example: Windows 11 Home 24H2"
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Graphics card
+      description: "Task Manager > Performance > GPU, for example: NVIDIA GeForce RTX 3060, driver 591.44. Leave it empty if you do not know."
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What the library says about itself
+      description: |
+        Open the library's folder in File Explorer, click into the address bar, type `cmd` and press Enter. In the black window type `.\vl doctor --json` and press Enter. Paste here what it prints. It contains the path of your library's folder: replace whatever you do not want others to read, your name for example.
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: The end of the log
+      description: "If something failed: the last 30 lines or so of `data\\logs\\vl.log` in the library's folder. If the library does not start: of `launcher.log` there; if the installation failed: of `install.log`. They can contain paths and names of your files, so look through them first."
+      render: text
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no pictures or pages of others in this report, and no private paths or names.
+          required: true

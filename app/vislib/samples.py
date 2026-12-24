@@ -2,8 +2,8 @@
 
 They come in like files that the user adds (``vislib.inbox``): films and games get their titles from
 the data file in their folder, books go to the books, and the other folders to Folders, with the name
-they have. A sample is known by its contents (SHA-256), so one that the user removed is not in the
-library, wherever it lay, and can be added again.
+they have. A sample is known by its contents (SHA-256), wherever it lies; one that is not in the
+library any more can be added again.
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ from pathlib import Path
 from typing import Any
 
 from . import inbox, log, models, paths
-from .trouble import told
 from .importers.base import media_of, walk_files
+from .trouble import told
 
 LABEL, BY = "Sample pictures", "samples"  # of an add
 KINDS = {"image": "pictures", "video": "videos", "book": "books"}

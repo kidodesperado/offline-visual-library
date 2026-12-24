@@ -34,7 +34,7 @@ const ORDERS = [
   { value: "year", label: "Year, newest first" }, // films and games only: books and series have no year
 ];
 
-const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase();
+const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/\u0131/g, "i").toLowerCase();
 const n = (x: number, one: string, many = one + "s") => `${x.toLocaleString("en-US")} ${x === 1 ? one : many}`;
 
 /** A card's muted line; `countsOnly` for a work page's header (its title and credits say the rest). */
@@ -273,8 +273,13 @@ export function Shelf({ shelf, refresh }: { shelf: ShelfName; refresh: number })
         <p className="muted">Loading…</p>
       ) : total === 0 ? (
         <div className="empty">
-          <p>No {names.one}s in the library yet.</p>
+          <p className="empty-title">No {shelf === "films" ? "films or series" : names.one + "s"} in the library yet.</p>
           <p>Press + Add (top right) to bring some in.</p>
+          <div className="row">
+            <button className="btn" onClick={() => navigate("/guide")}>
+              Getting started
+            </button>
+          </div>
         </div>
       ) : shown.length === 0 ? (
         <div className="empty">

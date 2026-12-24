@@ -21,8 +21,8 @@ export const colorOf = (key: string) => (LIST_COLORS[key] || LIST_COLORS.c1).hex
 export const FAV_NAME = "Favourites";
 export const MAX_NAME = 60;
 
-/** Name folding for "is there a list called that": case and accents, the dotless i (as db.fold). */
-export const foldName = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase().replace(/\s+/g, " ").trim();
+/** Name folding for "is there a list called that": case, accents and the i without a dot (as db.fold). */
+export const foldName = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/\u0131/g, "i").toLowerCase().replace(/\s+/g, " ").trim();
 export const isReserved = (s: string) => ["favourites", "favorites"].includes(foldName(s));
 
 export type ListsState = {

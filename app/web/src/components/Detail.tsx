@@ -372,7 +372,7 @@ export function Detail(props: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // a key typed with AltGr ([ and ] on some keyboards) arrives as Ctrl+Alt: it still counts;
+      // a key typed with AltGr ([ and ] on many European keyboards) arrives as Ctrl+Alt: it still counts;
       // a real Alt or Ctrl does not (Alt+Left stays the browser's Back)
       const altGr = e.getModifierState?.("AltGraph");
       if (e.defaultPrevented || e.metaKey || ((e.altKey || e.ctrlKey) && !altGr)) return;

@@ -9,6 +9,7 @@ import { Detail, forgetAhead } from "./components/Detail";
 import { DrivePage } from "./components/DrivePage";
 import { DropOverlay } from "./components/DropOverlay";
 import { Grid } from "./components/Grid";
+import { GuidePage, TourLine } from "./components/GuidePage";
 import { ListHeader } from "./components/ListHeader";
 import { ListPicker } from "./components/ListPicker";
 import { ListsPage } from "./components/ListsPage";
@@ -23,6 +24,7 @@ import { SquintControls, SquintLevel, ValueFilters } from "./components/ValueCon
 import { WorkHeader } from "./components/WorkHeader";
 import { copies } from "./copies";
 import { hidesLow, setHideLow } from "./facets";
+import { opensItself, StepId, tour } from "./guide";
 import { clock, colorName, KIND_LABELS, KIND_NAMES, kindMode, SOURCE_LABELS, tagChip, whereOf } from "./labels";
 import { library, useLibrary } from "./library";
 import { findList, lastList, ListsActions, ListsCtx, listsStore, useLists } from "./lists";
@@ -127,7 +129,7 @@ export function App() {
     if (view.page === "folder") return baseTag && !view.query.tag.includes(baseTag) ? { ...view.query, tag: [...view.query.tag, baseTag] } : view.query;
     return view.query;
   }, [route, view, baseTag]);
-  const showsGrid = !["stats", "review", "shelf", "lists", "drive"].includes(view.page) && !(view.page === "folder" && !baseTag) && !(view.page === "work" && !!work?.error) && !listMissing;
+  const showsGrid = !["stats", "review", "shelf", "lists", "drive", "guide"].includes(view.page) && !(view.page === "folder" && !baseTag) && !(view.page === "work" && !!work?.error) && !listMissing;
   const [theme, setTheme] = useState<string>(() => stored("theme", THEME));
   const [size, setSize] = useState<number>(() => stored("size", SIZE));
   const [panel, setPanel] = useState(false);
@@ -192,6 +194,13 @@ export function App() {
     }, 1500);
     return () => window.clearTimeout(t);
   }, [readCounts]);
+  // Getting started opens by itself when the app is opened at its start page and nothing is in the library
+  const openedAt = useRef(window.location.pathname + window.location.search);
+  useEffect(() => {
+    if (counts === undefined) return;
+    if (opensItself(openedAt.current, counts?.items) && window.location.pathname + window.location.search === "/") navigate("/guide", true);
+    openedAt.current = ""; // once: "All pictures" leads to the empty grid
+  }, [counts]);
   // "Copy on E:" in the window's title: a copy must not be taken for the main library
   const mark = health?.copy?.label.split(" · ")[0];
   useEffect(() => {
@@ -318,6 +327,17 @@ export function App() {
     toGrid.current = 1; // the first of them takes the focus
     navigate(href("grid", { ...EMPTY, batch }));
   }, [closePanel]);
+  // Getting started: "Show me" opens the place, and the first picture there takes the focus
+  const showStep = useCallback((id: StepId, to: string) => {
+    tour.set(id);
+    if (/^\/(\?|$)/.test(to)) toGrid.current = 1;
+    if (id === "filters") setSideOpen(true);
+    navigate(to);
+  }, []);
+  const openGuide = useCallback(() => {
+    setPanel(false);
+    navigate("/guide");
+  }, []);
   const panelNow = useRef(panel);
   panelNow.current = panel;
   useEffect(() => {
@@ -411,7 +431,7 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;
       const typing = isTextEntry(e.target as Element | null) || !!document.querySelector(".review-editor, .keys, .tag-dialog");
-      const altGr = e.getModifierState?.("AltGraph"); // a \ typed with AltGr (many layouts have it there)
+      const altGr = e.getModifierState?.("AltGraph"); // a \ typed with AltGr (many European keyboards)
       const m = { ctrl: e.ctrlKey && !altGr, shift: e.shiftKey, alt: e.altKey && !altGr, meta: e.metaKey, repeat: e.repeat };
       const a = appKey(e.key, m, { typing, grid: gridKeysRef.current, shelf: !!(e.target as Element | null)?.closest?.(".shelf") });
       if (a === "keys") setKeysOpen(true);
@@ -628,7 +648,7 @@ export function App() {
           adds.keepOutside(r.like, file); // its chip offers to add it
           if (window.location.pathname + window.location.search === at) findSimilar(r.like);
         })
-        .catch((e) => toast(e instanceof ApiError ? e.message : String(e)))
+        .catch((e: unknown) => toast(errorText(e), errorText(e).includes("page Getting started") ? { label: "Open it", run: () => navigate("/guide") } : undefined))
         .finally(() => {
           busyReading.current = false;
           setReading(false);
@@ -1207,12 +1227,15 @@ export function App() {
           {theme === "dark" ? "Light" : "Dark"}
         </button>
         <div className="tools">
-          <button className={"btn ghost" + (tools || ["review", "stats", "drive"].includes(route.page) ? " active" : "")} onClick={() => setTools((t) => !t)} aria-haspopup="menu" aria-expanded={tools}>
+          <button className={"btn ghost" + (tools || ["review", "stats", "drive", "guide"].includes(route.page) ? " active" : "")} onClick={() => setTools((t) => !t)} aria-haspopup="menu" aria-expanded={tools}>
             Tools <span aria-hidden>▾</span>
           </button>
           {tools && (
             <div className="menu tools-menu" role="menu">
-              <button role="menuitem" autoFocus onClick={() => navigate(href("review", EMPTY))} title="Check how the books were cut into pictures">
+              <button role="menuitem" autoFocus onClick={() => navigate("/guide")} title="How the library is used, step by step">
+                Getting started
+              </button>
+              <button role="menuitem" onClick={() => navigate(href("review", EMPTY))} title="Check how the books were cut into pictures">
                 Review books
               </button>
               <button role="menuitem" onClick={() => navigate(href("stats", EMPTY))}>
@@ -1240,10 +1263,13 @@ export function App() {
         <AddButton running={updating} open={panel} onClick={() => (panel ? closePanel() : openPanel())} />
       </header>
       <Bars onDrives={view.page === "drive"} toast={toast} />
+      <TourLine onGuide={view.page === "guide"} />
       </div>
 
       {view.page === "stats" ? (
         <StatsPage key={back} progress={progress} version={health?.version ?? null} isCopy={!!health?.copy} onBack={() => navigate("/")} toast={toast} />
+      ) : view.page === "guide" ? (
+        <GuidePage books={counts?.works?.book ?? 0} progress={progress} refresh={refresh} onBack={() => navigate("/")} onAdd={openPanel} onShow={showStep} onShowAdded={showAdded} toast={toast} />
       ) : view.page === "drive" ? (
         <DrivePage isCopy={!!health?.copy} onBack={() => navigate("/")} onCloseLibrary={closeLibrary} toast={toast} />
       ) : view.page === "review" ? (
@@ -1315,6 +1341,11 @@ export function App() {
                 <span className="hint" title="Pictures that fit the words by what they show, also where no text says them">
                   {items.meaning.toLocaleString("en-US")} found by what the picture shows
                 </span>
+              )}
+              {query.q.trim() && items.semantic === "missing" && !!items.total && !health?.copy && (
+                <button className="link small" onClick={openGuide} title="Found by words. With the search model the library also finds pictures by what they show.">
+                  Search by what pictures show, too…
+                </button>
               )}
               {query.q.trim() && items.semantic === "loading" && !items.meaningReady && (
                 <span className="hint" title="Found by words so far; pictures that show it without saying it follow in a moment">
@@ -1458,6 +1489,38 @@ export function App() {
                 <div className="row">
                   <button className="btn" onClick={() => navigate("/")}>
                     Browse all pictures
+                  </button>
+                </div>
+              </div>
+            ) : items.total === 0 && view.page === "grid" && !chips.length && counts?.items === 0 ? (
+              <div className="empty">
+                <p className="empty-title">No pictures yet.</p>
+                <p>Add pictures, books or whole folders, or let Getting started show you how the library works.</p>
+                <div className="row">
+                  <button className="btn primary" onClick={openPanel}>
+                    Add pictures
+                  </button>
+                  <button className="btn" onClick={openGuide}>
+                    Getting started
+                  </button>
+                </div>
+              </div>
+            ) : items.total === 0 && (items.like === "missing" || (!!query.q.trim() && items.semantic === "missing")) ? (
+              <div className="empty">
+                <p className="empty-title">{items.like === "missing" ? "Find similar needs the search model." : `No title, credit or tag says “${query.q.trim()}”${chips.length > 1 ? " with these filters" : ""}.`}</p>
+                {health?.copy ? (
+                  <p>This copy was made without “Search by meaning”. Take that part along when you update the copy.</p>
+                ) : (
+                  <p>{items.like === "missing" ? "It compares the pictures by what they show. It is a download of its own, and it is not here yet." : "With the search model the library also finds pictures by what they show. It is a download of its own, and it is not here yet."}</p>
+                )}
+                <div className="row">
+                  {!health?.copy && (
+                    <button className="btn" onClick={openGuide}>
+                      Get the search model
+                    </button>
+                  )}
+                  <button className="btn ghost" onClick={() => setQuery({ ...clearAll })}>
+                    {chips.length > 1 ? "Clear all filters" : items.like === "missing" ? "Back to all pictures" : "Remove the search words"}
                   </button>
                 </div>
               </div>
@@ -1700,6 +1763,7 @@ export function App() {
           onStarted={() => setProgress((p) => (p && !p.update.running ? { ...p, update: { ...p.update, running: true, what: "update", phase: "import" } } : p))}
           onAsked={() => askProgress.current()}
           onShow={showAdded}
+          onGuide={openGuide}
           toast={toast}
         />
       )}
@@ -1722,7 +1786,15 @@ export function App() {
       )}
       <ValueFilters />
       {picker && <ListPicker ids={picker.ids} anchor={picker.anchor} onClose={closePicker} onToggle={pickerToggle} onCreate={pickerCreate} />}
-      {keysOpen && <Shortcuts onClose={() => setKeysOpen(false)} />}
+      {keysOpen && (
+        <Shortcuts
+          onClose={() => setKeysOpen(false)}
+          onGuide={() => {
+            setKeysOpen(false);
+            openGuide();
+          }}
+        />
+      )}
       {closing && <CloseDialog running={closing} onClose={closeNow} onStay={() => setClosing(null)} />}
       {bulk && sel.size > 0 && (
         <BulkTags mode={bulk} ids={[...sel]} total={items.total} filter={bulkFilter} onDone={bulkDone} onClose={closeBulk} onFailed={tagsChanged} />

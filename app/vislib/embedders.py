@@ -84,6 +84,10 @@ class MistralEmbed(Embedder):
         self.processor = AutoImageProcessor.from_pretrained(self.path, **kw)
 
     def images(self, imgs: list[Image.Image]) -> np.ndarray:
+        if self.device == "cpu" and len(imgs) > 1:
+            # The model lays all pictures of a batch side by side and makes one table of every part of them against every
+            # other: gigabytes of memory for 32 pictures. Each picture only looks at itself, so one by one gives the same.
+            return np.concatenate([self.images([im]) for im in imgs])
         pv = self.processor(imgs)["pixel_values"]
         if isinstance(pv, list):
             pv = [p.to(device=self.device, dtype=self.dtype) for p in pv]

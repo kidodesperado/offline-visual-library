@@ -21,6 +21,7 @@ type Props = {
   onStarted: () => void; // Update was taken by the library
   onAsked: () => void; // the progress is worth reading again
   onShow: (batch: string) => void; // the grid with what an add brought in
+  onGuide: () => void; // the page Getting started
   toast: Toast;
 };
 
@@ -445,7 +446,7 @@ function Details({ progress, older, onShow, onStarted, toast }: { progress: Prog
 
 const DAY = 86400000;
 
-export function AddPanel({ progress, onClose, onStarted, onAsked, onShow, toast }: Props) {
+export function AddPanel({ progress, onClose, onStarted, onAsked, onShow, onGuide, toast }: Props) {
   const s: AddsState = useAdds();
   const box = useRef<HTMLDivElement>(null);
   const [watching, setWatching] = useState(false);
@@ -534,7 +535,7 @@ export function AddPanel({ progress, onClose, onStarted, onAsked, onShow, toast 
           </>
         )}
         <WatchedFolders progress={progress} changed={watched} onWatch={() => setWatching(true)} onStarted={onStarted} toast={toast} />
-        {progress?.descriptions && <DescriptionsBlock desc={progress.descriptions} onAsked={onAsked} />}
+        {progress?.descriptions && <DescriptionsBlock desc={progress.descriptions} onAsked={onAsked} onGuide={onGuide} />}
         <Details progress={progress} older={done.filter((b) => !reports.includes(b))} onShow={onShow} onStarted={onStarted} toast={toast} />
       </div>
       {watching && (

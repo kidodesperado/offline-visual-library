@@ -118,7 +118,7 @@ Some of these packages carry other people's libraries inside them:
 
 ### Only for the tests
 
-They are installed as well, so that `vl test` works in every library.
+The installer brings them as well; the library itself does not use them.
 
 | Package | Version | Licence |
 |---|---|---|

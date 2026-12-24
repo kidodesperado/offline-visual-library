@@ -1,0 +1,25 @@
+name: A question
+description: You do not know how something works, or whether it works at all
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No question is too simple. The [user guide](../blob/main/docs/user-guide.md) may have the answer already; if you did not find it there, that is worth knowing, too.
+
+        **Everybody can read this page.** Please do not post pictures or book pages of others, and no private paths or names.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried or read so far?
+  - type: input
+    id: version
+    attributes:
+      label: Version of the library
+      description: It is in the name of the ZIP file you downloaded, for example 0.9.0.

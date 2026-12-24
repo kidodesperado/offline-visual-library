@@ -1,4 +1,4 @@
-// The keyboard shortcuts: "?" or the "?" button shows every key of the app.
+// The keyboard shortcuts: "?" or the "?" button shows every key of the app. Below them the way to Getting started.
 import { useEffect, useRef } from "react";
 
 const KEYS: { title: string; keys: [string, string][] }[] = [
@@ -62,7 +62,7 @@ const KEYS: { title: string; keys: [string, string][] }[] = [
   },
 ];
 
-export function Shortcuts({ onClose }: { onClose: () => void }) {
+export function Shortcuts({ onClose, onGuide }: { onClose: () => void; onGuide: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
@@ -72,7 +72,11 @@ export function Shortcuts({ onClose }: { onClose: () => void }) {
         e.preventDefault();
         e.stopPropagation();
         onClose();
-      } else if (e.key === "Tab") e.preventDefault(); // one button: the focus stays on it
+      } else if (e.key === "Tab") {
+        e.preventDefault(); // the focus stays on the two buttons
+        const [a, b] = Array.from(root.current?.querySelectorAll("button") || []);
+        (document.activeElement === a ? b : a)?.focus();
+      }
     };
     window.addEventListener("keydown", onKey, true);
     return () => {
@@ -106,6 +110,13 @@ export function Shortcuts({ onClose }: { onClose: () => void }) {
             </section>
           ))}
         </div>
+        <p className="small muted keys-foot">
+          New here?{" "}
+          <button className="link" onClick={onGuide}>
+            Getting started
+          </button>{" "}
+          shows step by step how the library is used.
+        </p>
       </div>
     </div>
   );

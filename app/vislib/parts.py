@@ -78,16 +78,19 @@ def _text(part: Part) -> str:
 
 def _without_a_card() -> str:
     """What the search model is like when the processor has to do its work; "" when a graphics card does it."""
-    why = gpu.why_not(gpu.card())
+    c = gpu.card()
+    why = gpu.why_not(c)
+    slow = "every new picture takes much longer, and about 5 GB of free memory is needed."  # 4.6 GB for the model itself
+    if c is None or why == "none":
+        return f" It works without an NVIDIA graphics card, but then {slow}"
     if why == "driver":
-        return (" The driver of this PC's graphics card is too old for it, so every new picture takes much longer. Install a newer one "
-                "(the NVIDIA app does that), then double-click Install Library.bat again.")
-    if why:  # as float32 numbers the model takes 4.6 GB
-        return (" It works without an NVIDIA graphics card, but then every new picture takes much longer, and about 5 GB of free memory "
-                "is needed.")
+        return (f" The driver of the graphics card ({c['name']}) is too old for it: {slow} Install a newer driver (the NVIDIA app does "
+                "that), then double-click Install Library.bat again.")
+    if why:
+        return f" The graphics card of this PC ({c['name']}) is too {why} for it. It works all the same, but {slow}"
     if packages.kind() == "cpu":
-        return (" The library was installed without support for this PC's graphics card, so every new picture takes much longer. "
-                "Double-click Install Library.bat again to change that.")
+        return (f" The library was installed without support for the graphics card of this PC: {slow} Double-click Install Library.bat "
+                "again to change that.")
     return ""
 
 

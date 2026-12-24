@@ -2,7 +2,7 @@
 // can run them in Node (app/tests/test_web.py).
 import type { FacetGroup } from "./api";
 
-const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase();
+const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/\u0131/g, "i").toLowerCase();
 
 /** The facets of the current results laid over those of the page with no filter (`base`): every
  * group and value of the page stays listed, values the results do not have get a count of 0 (shown

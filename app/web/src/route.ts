@@ -27,7 +27,7 @@ export type Shelf = "books" | "films" | "games" | "folders";
 export const SHELVES: Shelf[] = ["books", "films", "games", "folders"];
 
 export type Route = {
-  page: "grid" | "item" | "stats" | "review" | "shelf" | "work" | "folder" | "list" | "lists" | "drive";
+  page: "grid" | "item" | "stats" | "review" | "shelf" | "work" | "folder" | "list" | "lists" | "drive" | "guide";
   itemId: number | null; // the item (item page), the book (review page) or the work (work page)
   shelf: Shelf | null;
   folder: string | null;
@@ -78,6 +78,7 @@ export function parse(href: string): Route {
   if (m) return { ...base, page: "item", itemId: Number(m[1]) };
   if (/^\/stats\/?$/.test(u.pathname)) return { ...base, page: "stats" };
   if (/^\/drive\/?$/.test(u.pathname)) return { ...base, page: "drive" }; // "Copy to a drive"
+  if (/^\/guide\/?$/.test(u.pathname)) return { ...base, page: "guide" }; // "Getting started"
   const r = u.pathname.match(/^\/review(?:\/(\d+))?\/?$/); // the book review screen; itemId = the book
   if (r) return { ...base, page: "review", itemId: r[1] ? Number(r[1]) : null };
   const s = u.pathname.match(/^\/(books|films|games|folders)\/?$/);

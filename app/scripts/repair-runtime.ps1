@@ -210,9 +210,9 @@ function Receive-File([Uri]$url, [string]$part) {
     if ($have) { $ask.AddRange($have) }
     $answer = $ask.GetResponse()
     try {
-        $all = $answer.ContentLength
         $mode = [IO.FileMode]::Create
-        if ([int]$answer.StatusCode -eq 206) { $mode = [IO.FileMode]::Append; $all += $have } else { $have = [long]0 }
+        if ([int]$answer.StatusCode -eq 206) { $mode = [IO.FileMode]::Append } else { $have = [long]0 }
+        $all = $(if ($answer.ContentLength -ge 0) { $have + $answer.ContentLength } else { [long]-1 })
         $from = $answer.GetResponseStream()
         $to = New-Object IO.FileStream $part, $mode
         try {
@@ -227,6 +227,7 @@ function Receive-File([Uri]$url, [string]$part) {
             }
         } finally { $to.Dispose(); $from.Dispose() }
         if (-not [Console]::IsErrorRedirected) { [Console]::Error.Write("`r         `r") }
+        if ($have -lt $all) { throw "the connection broke off after $have of $all bytes" }  # .NET takes that for the end
     } finally { $answer.Dispose() }
 }
 

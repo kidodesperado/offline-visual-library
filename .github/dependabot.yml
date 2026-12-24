@@ -1,0 +1,11 @@
+# Only the actions of the workflows. The app's own packages are updated by hand, all together and with
+# a trial on a real graphics card: they have to fit each other, and everybody has to download them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

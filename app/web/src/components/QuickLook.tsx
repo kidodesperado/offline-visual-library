@@ -15,7 +15,7 @@ export type LookEntry = {
   thumb: string | null;
   w: number | null;
   h: number | null;
-  where: string; // "Low Tide · p. 12", "Harbour Lights (2019) · 1:43:00"
+  where: string; // "Tidewater · p. 12", "Harbour Lights (2019) · 1:43:00"
   full: string | null; // the full picture or video; null: only the thumbnail exists
   fav?: boolean; // in Favourites
 };

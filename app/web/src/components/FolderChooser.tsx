@@ -1,4 +1,4 @@
-// The app's own folder chooser (the copy to a drive uses it too, 4.10): a browser never
+// The app's own folder chooser (the copy to a drive uses it too): a browser never
 // tells a page where a folder lies. The places of this computer at the left, the way to the open
 // folder and its folders at the right, and a box for a pasted path. The open folder is the chosen
 // one. Keyboard: arrows and letters move, Enter opens, Backspace goes up.

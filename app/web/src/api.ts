@@ -583,6 +583,33 @@ export type FolderView = {
 export const getFolder = (path: string, count: boolean, signal?: AbortSignal) =>
   get<FolderView>(`/api/folders?${new URLSearchParams({ path, ...(count ? {} : { count: "false" }) })}`, signal);
 
+// ---- Getting started
+
+/** One of the two downloads: what it is for, how much of it is here, and what is in the way. */
+export type GuidePart = {
+  id: "search" | "descriptions";
+  title: string;
+  text: string;
+  bytes: number; // the whole download
+  recommended: boolean;
+  state: "missing" | "waiting" | "downloading" | "ready" | "failed";
+  done: number; // bytes that are here
+  problem: string | null; // why it cannot be had on this PC
+  error: string | null; // how the last try ended
+};
+export type Guide = {
+  empty: boolean; // nothing is in the library yet
+  samples: { pictures: number; videos: number; books: number; bytes: number; state: "none" | "adding" | "some" | "all"; ids: number[] };
+  parts: GuidePart[];
+  card: { name: string; memory_gb: number } | null; // the graphics card the library can use
+  is_copy: boolean;
+};
+
+export const getGuide = (signal?: AbortSignal) => get<Guide>("/api/guide", signal);
+export const addSamples = () => post<{ batch: string }>("/api/guide/samples");
+export const startPart = (id: GuidePart["id"]) => post<Guide>(`/api/guide/parts/${id}`);
+export const stopPart = (id: GuidePart["id"]) => postJson<Guide>(`/api/guide/parts/${id}`, {}, "DELETE");
+
 // ---- the library as a whole
 
 /** What the library may take on this PC, and the next round limit that lets these files in. */

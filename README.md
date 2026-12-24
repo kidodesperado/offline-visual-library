@@ -26,7 +26,7 @@
 <p align="center"><sub>Every picture on this page is a sample picture of this project. A script in this repository draws them all, so no film, game or book of anybody else is shown.</sub></p>
 
 > [!IMPORTANT]
-> This repository was opened a moment ago. The program is here; the guides, the sample pictures and the tests follow step by step, and then the first release (0.9.0).
+> This repository is new. The program, the user guide and the guides for contributors are here. Still to come: the pages on troubleshooting, data files and the command line, the sample pictures and the tests, and then the first release (0.9.0).
 
 ## What is it for?
 
@@ -44,7 +44,7 @@ Everything happens on your PC. Nothing is uploaded, there is no account, and aft
 | **Artbooks become pictures** | Pages are cut into their single pictures, double pages are put together, and credits are read from the captions. You can correct every cut by hand. |
 | **Search in five ways** | By title, artist and tag; by what a picture shows; by colour; by likeness to a picture in the library; by likeness to a picture you drop on the window. |
 | **Study values** | Black and white, three values, and a squint view that blurs a picture down to its big shapes. One key each. |
-| **Your own order** | Favourites, lists, tags and notes, for one picture or for hundreds at once. |
+| **Your own order** | Favourites, lists and tags, for one picture or for hundreds at once. |
 | **Written descriptions** | If you like, a model on your own graphics card describes every picture, so that words find it. |
 | **Goes where you go** | The library is one folder. Copy it to a flash drive or another PC, and bring your changes back later. |
 
@@ -76,7 +76,7 @@ The two optional parts are offered inside the library, with a button. Your pictu
 1. **Add something.** Drop files or folders on the window, or press **+ Add**. If you only want to look around, add the sample pictures of this project.
 2. **Look around.** *All pictures* shows everything; *Books*, *Films*, *Games* and *Folders* are the shelves. Click a picture to open it, press <kbd>?</kbd> for all keys.
 3. **Find something.** Type into the search box (<kbd>/</kbd>), pick a colour, or tick filters on the left.
-4. **Keep something.** <kbd>F</kbd> makes a favourite, <kbd>L</kbd> puts a picture on a list, <kbd>T</kbd> adds a tag.
+4. **Keep something.** <kbd>F</kbd> makes a favourite, <kbd>L</kbd> puts a picture on a list, and <kbd>T</kbd> in an open picture adds a tag.
 5. **Study something.** <kbd>V</kbd> shows black and white, <kbd>Q</kbd> squints.
 
 The [user guide](docs/user-guide.md) explains everything step by step. Films and games look best with a folder for each title, such as `Harbour Lights (2019)`; a small text file in it can hold the director, the year and tags ([file format](docs/file-format.md)).

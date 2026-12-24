@@ -1,5 +1,5 @@
-// The descriptions' block of the Add panel: they run apart from Update, in the background (task
-// 4.5), with their own line, Pause and Resume.
+// The descriptions' block of the Add panel: they run apart from Update, in the background, with
+// their own line, Pause and Resume.
 import { useState } from "react";
 import { Descriptions, DescriptionState, errorText, post } from "../api";
 
@@ -68,8 +68,9 @@ function done(d: Descriptions): string {
   return `${(d.described ?? 0).toLocaleString("en-US")} of ${d.pictures.toLocaleString("en-US")} pictures (${d.percent ?? 0}%)`;
 }
 
-/** `onAsked`: Pause or Resume was taken by the library (the progress is worth reading again). */
-export function DescriptionsBlock({ desc, onAsked }: { desc: Descriptions; onAsked: () => void }) {
+/** `onAsked`: Pause or Resume was taken by the library (the progress is worth reading again). `onGuide`: the
+ * page Getting started, where their model can be downloaded. */
+export function DescriptionsBlock({ desc, onAsked, onGuide }: { desc: Descriptions; onAsked: () => void; onGuide: () => void }) {
   const [asked, setAsked] = useState<"" | "pause" | "resume">("");
   const [error, setError] = useState<string | null>(null);
   if (!(desc.running || desc.paused || desc.auto || desc.described)) return null;
@@ -106,7 +107,17 @@ export function DescriptionsBlock({ desc, onAsked }: { desc: Descriptions; onAsk
         {done(desc)}
         {state === "running" && desc.eta_min ? ` · ${duration(desc.eta_min)} left` : ""}
       </p>
-      <p className="muted small">{note(state, desc)}</p>
+      <p className="muted small">
+        {note(state, desc)}
+        {state === "off" && desc.reason?.includes("page Getting started") && (
+          <>
+            {" "}
+            <button className="link" onClick={onGuide}>
+              Open it
+            </button>
+          </>
+        )}
+      </p>
       {error && (
         <p className="error small" role="alert">
           {error}

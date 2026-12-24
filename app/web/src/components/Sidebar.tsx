@@ -25,7 +25,7 @@ type Props = {
   onOpenWork: (id: number) => void;
 };
 
-const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase();
+const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").replace(/\u0131/g, "i").toLowerCase();
 
 function readOpen(): Record<string, boolean> {
   try {
