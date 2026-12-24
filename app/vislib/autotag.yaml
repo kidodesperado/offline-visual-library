@@ -1,0 +1,442 @@
+# Visual Library auto-tag vocabulary. Editable by hand; English only.
+#
+# Every label is scored zero-shot: its prompts (each phrase put into each template of its
+# facet) are encoded once with the embedding model's text side and averaged; a picture's
+# score is the cosine of its stored embedding to that average, standardised per label over
+# the whole library (a z-score, so labels with "louder" prompts are not favoured).
+#
+# A picture gets a label when its z-score reaches the facet's threshold (and the label's
+# own, if it has one) in data written by `vl autotag calibrate` into autotag-thresholds.json.
+# Facets with `choice: single` keep only their best label, and only when it beats the
+# second best by the facet's margin. A label or facet without a calibrated threshold is
+# off. Any change here (labels, prompts, templates, scopes) changes the stage version, so
+# the next ingest tags every picture again; manual tags and deletions always win.
+#
+# Keys per facet:
+#   choice     multi (any number of labels) | single (at most one)
+#   scope      which pictures the facet applies to: books, artbooks, films, games, folders
+#   templates  "{}" is replaced by each phrase of a label
+#   role       tag (default) | guard: scored, never given; a facet's "unless" thresholds
+#              keep it off pictures a guard label fits (charts, maps, text pages)
+#   labels     shown value: one phrase or a list of phrases. Use a value the facet already
+#              has where one exists (folder and source tags), so the two meet in one filter.
+version: 1
+
+facets:
+  Type:
+    choice: multi
+    scope: [books]
+    templates: ["{}", "concept art: {}", "an artbook page showing {}"]
+    labels:
+      Concept art: ["concept art", "a concept painting for a film or game"]
+      Character: ["a character design", "a full-body character concept", "a character design sheet"]
+      Environment: ["an environment design", "a landscape concept painting", "a location concept"]
+      Prop: ["a prop design", "object designs", "a sheet of prop designs on a plain background"]
+      Vehicle: ["a vehicle design", "a car or spaceship design", "vehicle concept art"]
+      Creature: ["a creature design", "a monster design", "an alien creature concept"]
+      Storyboard: ["a storyboard", "storyboard panels", "a sequence of rough storyboard frames"]
+      Color script: ["a color script", "a grid of small colour keys for a film", "rows of tiny colour thumbnails"]
+      Keyframe: ["a keyframe illustration", "a cinematic keyframe painting", "a key moment of a film painted"]
+      Graphic design / Typography: ["graphic design", "typography and logos", "a poster with lettering"]
+      Sketch sheet: ["a sketch sheet", "a page of many small sketches", "pencil doodles on paper"]
+      Weapon: ["a weapon design", "sword and gun designs", "weapon concept art"]
+      Architecture: ["an architecture design", "a building design", "architectural concept art"]
+      Costume: ["a costume design", "clothing and outfit designs", "a fashion sketch of costumes"]
+      Character lineup: ["a character lineup", "many characters standing side by side", "a size comparison of characters"]
+      Turnaround: ["a character turnaround", "front, side and back views of a character", "a model sheet"]
+      Expression sheet: ["an expression sheet", "facial expressions of one character", "many faces of one character"]
+      Map: ["a map", "an illustrated fantasy map", "a top-down layout plan"]
+      Interior: ["an interior design", "a room interior concept", "an indoor set design"]
+      Logo: ["a logo design", "an emblem", "a title logo"]
+      Comic page: ["a comic page", "comic book panels with speech balloons", "manga panels"]
+      Diagram: ["a technical diagram", "a cutaway drawing with labels", "an infographic"]
+      Text page: ["a page of printed text", "a book page full of text", "an introduction text page"]
+
+  Stage:
+    choice: single
+    scope: [books]
+    templates: ["{}", "an artbook page showing {}"]
+    labels:
+      Thumbnail sketch: ["tiny thumbnail sketches", "small rough thumbnail drawings"]
+      Sketch: ["a rough pencil sketch", "a loose line sketch on paper", "an unfinished drawing"]
+      Value study: ["a greyscale value study", "a black and white painting", "a monochrome tonal study"]
+      Color key: ["a loose colour key", "a small rough colour study", "a quick colour sketch"]
+      Final: ["a finished polished painting", "a final rendered illustration", "a detailed finished artwork"]
+
+  Medium:
+    choice: single
+    scope: [books, folders, games]
+    templates: ["{}", "an image made with {}", "artwork in {}"]
+    labels:
+      Pencil: ["pencil", "a graphite pencil drawing"]
+      Ink: ["ink", "a pen and ink drawing"]
+      Charcoal: ["charcoal", "a charcoal drawing"]
+      Marker: ["markers", "a marker rendering"]
+      Watercolour: ["watercolour", "a watercolour painting"]
+      Gouache: ["gouache", "a gouache painting"]
+      Oil paint: ["oil paint", "an oil painting on canvas"]
+      Pastel: ["pastel", "a pastel drawing"]
+      Digital: ["digital painting", "a digital painting made in Photoshop"]
+      3D: ["a 3D render", "computer graphics rendered in 3D"]
+      Photography: ["a photograph", "a real photo taken with a camera"]
+      Sculpture: ["a sculpture", "a clay maquette", "a sculpted figure"]
+      Collage: ["a collage", "cut paper collage"]
+      Pixel art: ["pixel art", "a pixelated sprite image"]
+
+  Visual style:
+    choice: single
+    scope: [books, films, games, folders]
+    templates: ["{}", "an image in a {} style", "{} visual style"]
+    labels:
+      3D stylized: ["stylized 3D", "a stylized cartoony 3D game"]
+      3D realistic: ["realistic 3D", "a realistic 3D game with lifelike graphics"]
+      2D art: ["2D art", "a hand-drawn 2D game"]
+      Low poly: ["low poly", "low polygon 3D with flat shading"]
+      Retro: ["retro", "a retro 1980s video game look"]
+      Pixel art: ["pixel art", "8-bit pixel graphics"]
+      Cel-shaded: ["cel-shaded", "toon shading with flat colours and outlines"]
+      Anime: ["anime", "Japanese anime"]
+      Cartoon: ["cartoon", "a western cartoon"]
+      Painterly: ["painterly", "visible brush strokes"]
+      Photorealistic: ["photorealistic", "indistinguishable from a photo"]
+      Flat graphic: ["flat graphic", "flat shapes and solid colours, minimal"]
+      Line art: ["line art", "clean black outlines without colour"]
+      Black and white: ["black and white", "monochrome without colour"]
+      Comic book: ["comic book", "inked comic illustration with halftone"]
+      Art nouveau: ["art nouveau", "ornamental art nouveau curves"]
+      Noir: ["film noir", "dark high-contrast noir"]
+      Minimalist: ["minimalist", "a minimal composition with empty space"]
+      Surreal: ["surreal", "a dreamlike surreal image"]
+      Ukiyo-e: ["ukiyo-e", "a Japanese woodblock print"]
+
+  Time of day:
+    choice: single
+    # films and games only: on book pages (sketches, collages, dark pages) it was right 8 times of 14
+    scope: [films, games]
+    templates: ["{}", "a scene at {}", "a picture of {}"]
+    labels:
+      Day: ["daytime", "a bright sunny day"]
+      Night: ["night", "a dark night scene"]
+      Golden hour: ["golden hour", "sunset with warm golden light"]
+      Mist and dawn: ["misty dawn", "early morning fog"]
+      Blue hour: ["blue hour", "dusk twilight with blue light"]
+
+  Lighting:
+    choice: multi
+    scope: [books, films, games, folders]
+    templates: ["{}", "a scene lit by {}", "lighting: {}"]
+    labels:
+      Backlight: ["backlight", "a figure lit from behind against a bright light"]
+      Rim light: ["rim light", "a bright outline of light around the edges"]
+      Silhouette: ["a silhouette", "a dark silhouette against a bright sky"]
+      God rays: ["god rays", "light beams streaming through"]
+      Neon light: ["neon light", "glowing neon signs"]
+      Firelight: ["firelight", "warm light from a fire or torches"]
+      Candlelight: ["candlelight", "a dim room lit by candles"]
+      Moonlight: ["moonlight", "cold blue moonlight"]
+      Low key: ["low key lighting", "mostly dark with a few bright areas"]
+      High key: ["high key lighting", "bright and airy with few shadows"]
+      Hard shadows: ["hard shadows", "harsh direct sunlight with sharp shadows"]
+      Soft light: ["soft diffuse light", "overcast soft light"]
+      Spotlight: ["a spotlight", "a single pool of light in the dark"]
+      Lens flare: ["a lens flare", "bright flare from the sun"]
+      Glow: ["a magical glow", "bioluminescent glowing light"]
+      Window light: ["window light", "daylight falling through a window"]
+      Colourful light: ["colourful lighting", "pink and blue coloured lights"]
+      Fog and haze: ["fog and haze", "atmospheric haze and mist"]
+
+  Shot scale:
+    choice: single
+    scope: [films, games]
+    templates: ["{}", "a film still, {}", "a {} from a movie"]
+    labels:
+      Extreme close-up: ["extreme close-up", "an extreme close-up of an eye or detail"]
+      Close-up: ["close-up", "a close-up shot of a face"]
+      Medium shot: ["medium shot", "a person framed from the waist up"]
+      Full shot: ["full shot", "a person seen head to toe"]
+      Wide shot: ["wide shot", "a wide shot of people in a location"]
+      Extreme wide shot: ["extreme wide shot", "a vast landscape with tiny figures"]
+
+  Camera angle:
+    choice: multi
+    scope: [films, games, books]
+    templates: ["{}", "a shot from {}", "camera: {}"]
+    labels:
+      Low angle: ["a low angle", "looking up from below"]
+      High angle: ["a high angle", "looking down from above"]
+      Aerial view: ["an aerial view", "a bird's-eye view from the sky"]
+      Dutch angle: ["a dutch angle", "a tilted camera"]
+      Over the shoulder: ["over the shoulder", "a shot over a person's shoulder"]
+      Point of view: ["point of view", "a first-person view"]
+      Symmetrical: ["a symmetrical composition", "a centred symmetric frame"]
+
+  Mood:
+    choice: multi
+    scope: [books, films, games, folders]
+    templates: ["{}", "a {} mood", "a scene that feels {}"]
+    labels:
+      Peaceful: ["peaceful", "calm and serene"]
+      Magical and mysterious: ["magical and mysterious", "enchanted and mystical"]
+      Melancholic: ["melancholic", "sad and lonely"]
+      Dramatic: ["dramatic", "intense and dramatic"]
+      Eerie: ["eerie", "creepy and unsettling"]
+      Tense: ["tense", "suspenseful and threatening"]
+      Joyful: ["joyful", "happy and cheerful"]
+      Epic: ["epic", "grand and heroic"]
+      Romantic: ["romantic", "tender and loving"]
+      Cozy: ["cozy", "warm and homely"]
+      Chaotic: ["chaotic", "wild chaos and action"]
+      Whimsical: ["whimsical", "playful and quirky"]
+      Ominous: ["ominous", "dark and foreboding"]
+
+  Environment:
+    choice: multi
+    scope: [books, films, games, folders]
+    templates: ["{}", "a scene in {}", "a landscape of {}"]
+    labels:
+      Forest: ["a forest", "woods with tall trees"]
+      Water and sea: ["the sea", "ocean waves and water"]
+      Meadow and plain: ["a meadow", "a grassy plain"]
+      Mountains and rocks: ["mountains", "rocky cliffs"]
+      Sky and clouds: ["the sky", "big clouds in the sky"]
+      Desert and canyon: ["a desert", "a canyon with sand and rock"]
+      Ruins: ["ruins", "crumbling ancient ruins"]
+      Snow and ice: ["snow", "ice and a frozen landscape"]
+      Cosmos: ["outer space", "stars and galaxies in the cosmos"]
+      Caves: ["a cave", "an underground cavern"]
+      City: ["a city", "a big city with buildings"]
+      Futuristic city: ["a futuristic city", "a sci-fi metropolis"]
+      Medieval town: ["a medieval town", "an old European village with timber houses"]
+      Village: ["a village", "a small rural village"]
+      Street: ["a street", "a city street with shops"]
+      Alley: ["an alley", "a narrow back alley"]
+      Rooftops: ["rooftops", "a view over the roofs of a city"]
+      Industrial: ["an industrial area", "a factory with pipes and machinery"]
+      Interior: ["an interior", "inside a room"]
+      Castle: ["a castle", "a fortress with towers and walls"]
+      Temple: ["a temple", "an ancient temple"]
+      Church: ["a church", "a cathedral interior"]
+      Throne room: ["a throne room", "a royal hall with a throne"]
+      Library: ["a library", "shelves full of books"]
+      Laboratory: ["a laboratory", "a science lab"]
+      Tavern: ["a tavern", "a bar or pub interior"]
+      Bedroom: ["a bedroom", "a room with a bed"]
+      Kitchen: ["a kitchen", "a kitchen with cooking pots"]
+      Office: ["an office", "desks and computers in an office"]
+      Classroom: ["a classroom", "a school classroom"]
+      Prison: ["a prison", "a jail cell"]
+      Spaceship interior: ["a spaceship interior", "a sci-fi corridor"]
+      Underwater: ["underwater", "under the sea with fish"]
+      Jungle: ["a jungle", "a dense tropical rainforest"]
+      Swamp: ["a swamp", "a murky marsh"]
+      Beach: ["a beach", "a sandy shore"]
+      Island: ["an island", "a small island in the sea"]
+      River: ["a river", "a stream flowing through"]
+      Lake: ["a lake", "a calm lake"]
+      Waterfall: ["a waterfall", "water falling from a cliff"]
+      Volcano: ["a volcano", "lava and a volcano"]
+      Wasteland: ["a wasteland", "a barren post-apocalyptic land"]
+      Battlefield: ["a battlefield", "a war zone with soldiers"]
+      Farm: ["a farm", "fields and a farmhouse"]
+      Garden: ["a garden", "a flower garden"]
+      Harbour: ["a harbour", "boats in a port"]
+      Market: ["a market", "a busy market with stalls"]
+      Road: ["a road", "a highway through the land"]
+      Railway: ["a railway", "train tracks and a station"]
+      Arena: ["an arena", "a stadium or colosseum"]
+      Space station: ["a space station", "a station orbiting a planet"]
+      Alien planet: ["an alien planet", "a strange alien world"]
+
+  Content:
+    choice: multi
+    scope: [books, films, games, folders]
+    templates: ["{}", "a picture of {}", "an image showing {}"]
+    labels:
+      # people
+      Portrait: ["a portrait", "a face looking at the camera"]
+      Crowd: ["a crowd", "many people together"]
+      Couple: ["a couple", "two people in love"]
+      Group of people: ["a group of people", "a few people together"]
+      Child: ["a child", "a young kid"]
+      Old person: ["an old person", "an elderly man or woman"]
+      Soldier: ["a soldier", "soldiers in uniform"]
+      Knight: ["a knight", "a knight in armour"]
+      Samurai: ["a samurai", "a Japanese samurai warrior"]
+      Ninja: ["a ninja", "a masked ninja"]
+      Wizard: ["a wizard", "a mage casting a spell"]
+      Witch: ["a witch", "a witch with a pointed hat"]
+      Warrior: ["a warrior", "a fighter with a weapon"]
+      Pirate: ["a pirate", "pirates on a ship"]
+      Cowboy: ["a cowboy", "a cowboy in the wild west"]
+      Astronaut: ["an astronaut", "a person in a space suit"]
+      Superhero: ["a superhero", "a hero in a costume and cape"]
+      King or queen: ["a king or queen", "a royal with a crown"]
+      Police: ["police", "police officers"]
+      Scientist: ["a scientist", "a person in a lab coat"]
+      # creatures
+      Robot: ["a robot", "a humanoid robot"]
+      Mech: ["a mech", "a giant piloted robot"]
+      Cyborg: ["a cyborg", "a person with mechanical body parts"]
+      Alien: ["an alien", "an extraterrestrial being"]
+      Monster: ["a monster", "a scary monster"]
+      Dragon: ["a dragon", "a winged dragon"]
+      Zombie: ["a zombie", "the undead"]
+      Skeleton: ["a skeleton", "a human skull and bones"]
+      Ghost: ["a ghost", "a translucent spirit"]
+      Demon: ["a demon", "a horned devil"]
+      Angel: ["an angel", "a figure with feathered wings"]
+      Mermaid: ["a mermaid", "a sea creature with a fish tail"]
+      Fairy: ["a fairy", "a tiny winged fairy"]
+      Giant: ["a giant", "a huge giant towering over people"]
+      Dinosaur: ["a dinosaur", "a prehistoric reptile"]
+      # animals
+      Horse: ["a horse", "a person riding a horse"]
+      Dog: ["a dog", "a pet dog"]
+      Cat: ["a cat", "a house cat"]
+      Bird: ["a bird", "birds flying"]
+      Owl: ["an owl"]
+      Fish: ["fish", "a school of fish"]
+      Whale: ["a whale", "a huge whale"]
+      Wolf: ["a wolf", "wolves"]
+      Bear: ["a bear"]
+      Deer: ["a deer", "a stag with antlers"]
+      Fox: ["a fox"]
+      Rabbit: ["a rabbit", "a bunny"]
+      Big cat: ["a lion or tiger", "a big cat"]
+      Elephant: ["an elephant"]
+      Snake: ["a snake", "a serpent"]
+      Insect: ["an insect", "a bug or beetle"]
+      Octopus: ["an octopus", "tentacles"]
+      Cattle and farm animals: ["cows and sheep", "farm animals"]
+      # vehicles
+      Car: ["a car", "an automobile on the road"]
+      Truck: ["a truck", "a lorry"]
+      Motorcycle: ["a motorcycle", "a motorbike"]
+      Bicycle: ["a bicycle", "a person riding a bike"]
+      Train: ["a train", "a locomotive"]
+      Ship: ["a ship", "a large ship at sea"]
+      Sailing ship: ["a sailing ship", "a ship with sails"]
+      Boat: ["a boat", "a small rowing boat"]
+      Submarine: ["a submarine"]
+      Airplane: ["an airplane", "an aircraft flying"]
+      Helicopter: ["a helicopter"]
+      Spaceship: ["a spaceship", "a starship in space"]
+      Tank: ["a tank", "an armoured military tank"]
+      Airship: ["an airship", "a zeppelin"]
+      # objects
+      Sword: ["a sword", "a blade"]
+      Gun: ["a gun", "a rifle or pistol"]
+      Bow and arrow: ["a bow and arrow", "an archer"]
+      Shield: ["a shield"]
+      Armour: ["armour", "a suit of armour"]
+      Helmet: ["a helmet"]
+      Crown: ["a crown"]
+      Mask: ["a mask", "a masked face"]
+      Book: ["a book", "an open book"]
+      Lantern: ["a lantern", "a hanging lamp"]
+      Candle: ["candles"]
+      Food: ["food", "a meal on a table"]
+      Flowers: ["flowers", "blooming flowers"]
+      Tree: ["a tree", "a big lone tree"]
+      Furniture: ["furniture", "chairs and tables"]
+      Computer screens: ["computer screens", "monitors and holograms"]
+      Phone: ["a phone", "a mobile phone"]
+      Jewellery: ["jewellery", "a ring or necklace"]
+      Treasure: ["treasure", "gold coins and gems"]
+      Potion: ["a potion", "bottles of potion"]
+      Musical instrument: ["a musical instrument", "a guitar or piano"]
+      Hat: ["a hat"]
+      Umbrella: ["an umbrella"]
+      # architecture
+      Tower: ["a tower", "a tall tower"]
+      Bridge: ["a bridge"]
+      House: ["a house", "a small house"]
+      Skyscraper: ["a skyscraper", "tall skyscrapers"]
+      Statue: ["a statue", "a stone statue"]
+      Throne: ["a throne"]
+      Door: ["a door", "a large gate"]
+      Stairs: ["stairs", "a staircase"]
+      Window: ["a window"]
+      Pillars: ["pillars", "stone columns"]
+      Lighthouse: ["a lighthouse"]
+      Windmill: ["a windmill"]
+      Tent: ["a tent", "a camp with tents"]
+      # nature and effects
+      Moon: ["the moon", "a full moon in the sky"]
+      Sun: ["the sun", "the sun in the sky"]
+      Stars: ["a starry sky", "stars at night"]
+      Planet: ["a planet", "a planet seen from space"]
+      Rain: ["rain", "a rainy scene with wet streets"]
+      Snowfall: ["falling snow", "a snowstorm"]
+      Storm: ["a storm", "dark storm clouds"]
+      Lightning: ["lightning", "a lightning bolt"]
+      Fire: ["fire", "flames burning"]
+      Smoke: ["smoke", "clouds of smoke"]
+      Explosion: ["an explosion", "a big blast"]
+      Magic: ["magic", "a glowing magic spell"]
+      Blood: ["blood", "a bloody wound"]
+      Reflection: ["a reflection", "a mirror reflection in water"]
+      Waves: ["waves", "crashing ocean waves"]
+      # actions
+      Fight: ["a fight", "people fighting"]
+      Battle: ["a battle", "an army at war"]
+      Running: ["running", "a person running"]
+      Dancing: ["dancing", "people dancing"]
+      Kiss: ["a kiss", "two people kissing"]
+      Hug: ["a hug", "two people embracing"]
+      Riding: ["riding", "a rider on a mount"]
+      Flying: ["flying", "a figure flying through the air"]
+      Swimming: ["swimming", "a person swimming"]
+      Eating: ["eating", "people eating at a table"]
+      Reading: ["reading", "a person reading a book"]
+      Sleeping: ["sleeping", "a person asleep"]
+      Crying: ["crying", "a person in tears"]
+      Laughing: ["laughing", "a person laughing"]
+      Talking: ["a conversation", "two people talking"]
+      Walking: ["walking", "a person walking away"]
+      Driving: ["driving", "a person driving a car"]
+
+  Setting:
+    choice: multi
+    scope: [games]
+    templates: ["{}", "a video game with a {} setting", "a {} game"]
+    labels:
+      Fantasy: ["fantasy", "medieval fantasy"]
+      Futuristic: ["futuristic", "science fiction"]
+      Urban & City: ["urban", "a modern city"]
+      Real World: ["the real world", "realistic modern day"]
+      Underworld: ["the underworld", "hell and darkness"]
+      Cartoon: ["cartoon", "a cute cartoon world"]
+      War & Army: ["war and army", "military combat"]
+      Horror: ["horror", "a horror game"]
+      Abstract: ["abstract", "abstract geometric shapes"]
+      Ancient Greece: ["ancient Greece", "Greek mythology"]
+      Asian: ["Asian", "feudal Japan or China"]
+      Jungle & Ruins: ["jungle and ruins", "ancient jungle ruins"]
+      Post-Apocalypse: ["post-apocalypse", "a ruined world after the apocalypse"]
+
+  Perspective:
+    choice: single
+    scope: [games]
+    templates: ["{}", "a {} video game", "a game screenshot in {} view"]
+    labels:
+      First Person: ["first person", "first-person view with hands and a weapon"]
+      Third Person: ["third person", "a character seen from behind"]
+      Top-Down: ["top-down", "seen from directly above"]
+      Isometric/Grid: ["isometric", "an isometric grid"]
+      Side View: ["side view", "a side-scrolling platformer"]
+
+  # Never given: scored only, so a facet can stay off pictures these describe well (its
+  # "unless" thresholds in autotag-thresholds.json). Charts, maps and text pages get high
+  # scores for random places and times; colour-script grids for Night.
+  Guard:
+    role: guard
+    scope: [books, artbooks, films, games, folders]
+    templates: ["{}", "an image of {}"]
+    labels:
+      Chart: ["a chart or diagram", "a scientific diagram with labels", "a graph with axes"]
+      Map: ["a map", "a world map", "a city map seen from above, flat"]
+      Text page: ["a page of text", "a table of contents", "a printed page with paragraphs of text"]
+      Grid of frames: ["a grid of many small frames", "a colour script of many small thumbnails", "a contact sheet"]
+      Infographic: ["an infographic", "an educational illustration with captions and labels", "a page from a reference book with labelled pictures"]
+      Indoors: ["an indoor room", "inside a building"]

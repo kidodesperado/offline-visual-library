@@ -1,0 +1,2060 @@
+{
+ "facets": {
+  "Camera angle": {
+   "off": true,
+   "why": "high angles, maps and ground-level skies are taken for aerial views"
+  },
+  "Content": {
+   "margin": 1.5,
+   "t": 4.0,
+   "top": 1,
+   "unless": {
+    "Guard|Text page": 2.8
+   },
+   "why": "kept to vehicles, animals, guns and fire, which held up when the results were checked by eye"
+  },
+  "Environment": {
+   "margin": 1.25,
+   "t": 3.5,
+   "top": 1,
+   "unless": {
+    "Guard|Chart": 2.5,
+    "Guard|Infographic": 2.5,
+    "Guard|Map": 2.5,
+    "Guard|Text page": 2.5
+   },
+   "why": "natural places only: rooms and buildings were too often wrong"
+  },
+  "Lighting": {
+   "off": true,
+   "why": "too often wrong at every rule tried"
+  },
+  "Medium": {
+   "off": true,
+   "why": "blank pages, charts and strips score high for pixel art and pastel"
+  },
+  "Mood": {
+   "margin": 1.0,
+   "t": 2.5,
+   "top": 1,
+   "why": "only the calm and the eerie moods held up"
+  },
+  "Perspective": {
+   "off": true,
+   "why": "no better than guessing the most common value"
+  },
+  "Setting": {
+   "off": true,
+   "why": "one screen rarely shows the setting of a whole game"
+  },
+  "Shot scale": {
+   "margin": 0.75,
+   "t": 2.25,
+   "top": 1
+  },
+  "Stage": {
+   "off": true,
+   "why": "the stages of a design are found from the captions and by comparing pictures"
+  },
+  "Time of day": {
+   "margin": 0.5,
+   "t": 2.25,
+   "top": 1,
+   "unless": {
+    "Guard|Grid of frames": 3.0,
+    "Guard|Indoors": 3.0
+   },
+   "why": "day and night on film and game stills only; book pages were too often wrong"
+  },
+  "Type": {
+   "margin": 0.65,
+   "t": 2.25,
+   "top": 1,
+   "why": "wrong types led by little: the best label must lead by this margin"
+  },
+  "Visual style": {
+   "margin": 0.3,
+   "t": 1.5,
+   "top": 1
+  }
+ },
+ "labels": {
+  "Camera angle|Aerial view": {
+   "mu": 0.113908,
+   "phash": "eb7aa633899d",
+   "sd": 0.022493
+  },
+  "Camera angle|Dutch angle": {
+   "mu": 0.1172,
+   "off": true,
+   "phash": "af4e0193fc20",
+   "sd": 0.021711,
+   "why": "too often wrong for a high, low or tilted camera"
+  },
+  "Camera angle|High angle": {
+   "mu": 0.126151,
+   "off": true,
+   "phash": "c561bd90a6f3",
+   "sd": 0.020939,
+   "why": "too often wrong for a high, low or tilted camera"
+  },
+  "Camera angle|Low angle": {
+   "mu": 0.13036,
+   "off": true,
+   "phash": "704dadc9c4aa",
+   "sd": 0.024725,
+   "why": "too often wrong for a high, low or tilted camera"
+  },
+  "Camera angle|Over the shoulder": {
+   "mu": 0.124621,
+   "off": true,
+   "phash": "f3c72d0e8711",
+   "sd": 0.027655,
+   "why": "too often wrong for a high, low or tilted camera"
+  },
+  "Camera angle|Point of view": {
+   "mu": 0.137415,
+   "off": true,
+   "phash": "8c3dc3eabe03",
+   "sd": 0.017174,
+   "why": "too often wrong for a high, low or tilted camera"
+  },
+  "Camera angle|Symmetrical": {
+   "mu": 0.114024,
+   "off": true,
+   "phash": "0cfd772ef3cf",
+   "sd": 0.022191,
+   "why": "too often wrong for a high, low or tilted camera"
+  },
+  "Content|Airplane": {
+   "mu": 0.087832,
+   "phash": "577de1abef43",
+   "sd": 0.023997
+  },
+  "Content|Airship": {
+   "mu": 0.107036,
+   "phash": "f51ca42d7563",
+   "sd": 0.025455
+  },
+  "Content|Alien": {
+   "mu": 0.118835,
+   "off": true,
+   "phash": "af206d8fd73a",
+   "sd": 0.025547,
+   "why": "too often a look-alike"
+  },
+  "Content|Angel": {
+   "mu": 0.102939,
+   "off": true,
+   "phash": "e234c73fda3c",
+   "sd": 0.023115,
+   "why": "too often a look-alike"
+  },
+  "Content|Armour": {
+   "mu": 0.096828,
+   "off": true,
+   "phash": "e7cf6e6a2636",
+   "sd": 0.023878,
+   "why": "too often a look-alike"
+  },
+  "Content|Astronaut": {
+   "mu": 0.095972,
+   "off": true,
+   "phash": "3e7ec1705525",
+   "sd": 0.025789,
+   "why": "too often a look-alike"
+  },
+  "Content|Battle": {
+   "mu": 0.1239,
+   "off": true,
+   "phash": "4760ced7b16e",
+   "sd": 0.024361,
+   "why": "too often a look-alike"
+  },
+  "Content|Bear": {
+   "mu": 0.097775,
+   "phash": "1011948b233b",
+   "sd": 0.021361
+  },
+  "Content|Bicycle": {
+   "mu": 0.090435,
+   "phash": "4621d1a74fe1",
+   "sd": 0.017399
+  },
+  "Content|Big cat": {
+   "mu": 0.099141,
+   "phash": "72f8776a5193",
+   "sd": 0.019205
+  },
+  "Content|Bird": {
+   "mu": 0.097281,
+   "phash": "dd4131ebc6f6",
+   "sd": 0.020877
+  },
+  "Content|Blood": {
+   "mu": 0.103554,
+   "off": true,
+   "phash": "afe2cae9bb32",
+   "sd": 0.023278,
+   "why": "too often a look-alike"
+  },
+  "Content|Boat": {
+   "mu": 0.080362,
+   "phash": "97f83f902490",
+   "sd": 0.024707
+  },
+  "Content|Book": {
+   "mu": 0.107129,
+   "off": true,
+   "phash": "5660216cc328",
+   "sd": 0.023584,
+   "why": "too often a look-alike"
+  },
+  "Content|Bow and arrow": {
+   "mu": 0.108177,
+   "off": true,
+   "phash": "08c5aa2cd9aa",
+   "sd": 0.02029,
+   "why": "too often a look-alike"
+  },
+  "Content|Bridge": {
+   "mu": 0.091386,
+   "off": true,
+   "phash": "4b7ca9277ba8",
+   "sd": 0.022663,
+   "why": "too often a look-alike"
+  },
+  "Content|Candle": {
+   "mu": 0.080518,
+   "off": true,
+   "phash": "bdc5d4a6111d",
+   "sd": 0.020913,
+   "why": "too often a look-alike"
+  },
+  "Content|Car": {
+   "mu": 0.084996,
+   "phash": "39e4732612c9",
+   "sd": 0.024222
+  },
+  "Content|Cat": {
+   "mu": 0.090216,
+   "phash": "38a063ec8c99",
+   "sd": 0.020057
+  },
+  "Content|Cattle and farm animals": {
+   "mu": 0.059932,
+   "phash": "4998d30dc550",
+   "sd": 0.024596
+  },
+  "Content|Child": {
+   "mu": 0.108311,
+   "off": true,
+   "phash": "0ecb57e6ff52",
+   "sd": 0.020377,
+   "why": "too often a look-alike"
+  },
+  "Content|Computer screens": {
+   "mu": 0.094728,
+   "off": true,
+   "phash": "a85098607c9c",
+   "sd": 0.029329,
+   "why": "too often a look-alike"
+  },
+  "Content|Couple": {
+   "mu": 0.09739,
+   "off": true,
+   "phash": "46697111db48",
+   "sd": 0.019497,
+   "why": "too often a look-alike"
+  },
+  "Content|Cowboy": {
+   "mu": 0.066028,
+   "off": true,
+   "phash": "5ac8bc2cbcfe",
+   "sd": 0.027168,
+   "why": "too often a look-alike"
+  },
+  "Content|Crowd": {
+   "mu": 0.096935,
+   "off": true,
+   "phash": "d8f01c8995b4",
+   "sd": 0.019668,
+   "why": "too often a look-alike"
+  },
+  "Content|Crown": {
+   "mu": 0.092496,
+   "off": true,
+   "phash": "578b87a3b543",
+   "sd": 0.021206,
+   "why": "too often a look-alike"
+  },
+  "Content|Crying": {
+   "mu": 0.116275,
+   "off": true,
+   "phash": "5aaebc3f749f",
+   "sd": 0.022824,
+   "why": "too often a look-alike"
+  },
+  "Content|Cyborg": {
+   "mu": 0.102144,
+   "off": true,
+   "phash": "1dfdb5a789c0",
+   "sd": 0.030566,
+   "why": "too often a look-alike"
+  },
+  "Content|Dancing": {
+   "mu": 0.096062,
+   "off": true,
+   "phash": "13819e0bd5dc",
+   "sd": 0.021072,
+   "why": "too often a look-alike"
+  },
+  "Content|Deer": {
+   "mu": 0.080469,
+   "phash": "3c242cb6feec",
+   "sd": 0.022124
+  },
+  "Content|Demon": {
+   "mu": 0.103589,
+   "off": true,
+   "phash": "ac2bb3a238dd",
+   "sd": 0.025642,
+   "why": "too often a look-alike"
+  },
+  "Content|Dinosaur": {
+   "mu": 0.096714,
+   "phash": "908fa69fb98a",
+   "sd": 0.025081
+  },
+  "Content|Dog": {
+   "mu": 0.081931,
+   "phash": "ca36884be2f3",
+   "sd": 0.020602
+  },
+  "Content|Door": {
+   "mu": 0.101867,
+   "off": true,
+   "phash": "81a74a1228ce",
+   "sd": 0.022115,
+   "why": "too often a look-alike"
+  },
+  "Content|Dragon": {
+   "mu": 0.104935,
+   "phash": "a1303bc39d3b",
+   "sd": 0.024129
+  },
+  "Content|Driving": {
+   "mu": 0.089677,
+   "off": true,
+   "phash": "b775ab1563b5",
+   "sd": 0.020085,
+   "why": "too often a look-alike"
+  },
+  "Content|Eating": {
+   "mu": 0.083972,
+   "off": true,
+   "phash": "d0908b3ef245",
+   "sd": 0.021906,
+   "why": "too often a look-alike"
+  },
+  "Content|Elephant": {
+   "mu": 0.091313,
+   "phash": "094403e79bda",
+   "sd": 0.020457
+  },
+  "Content|Explosion": {
+   "mu": 0.117945,
+   "off": true,
+   "phash": "c190fb695a30",
+   "sd": 0.021391,
+   "why": "too often a look-alike"
+  },
+  "Content|Fairy": {
+   "mu": 0.089711,
+   "off": true,
+   "phash": "01955b0cfdbb",
+   "sd": 0.028527,
+   "why": "too often a look-alike"
+  },
+  "Content|Fight": {
+   "mu": 0.122798,
+   "off": true,
+   "phash": "f81af7c52f57",
+   "sd": 0.023563,
+   "why": "too often a look-alike"
+  },
+  "Content|Fire": {
+   "mu": 0.092765,
+   "phash": "6d35ab478dfb",
+   "sd": 0.020521
+  },
+  "Content|Fish": {
+   "mu": 0.088694,
+   "phash": "5153bdb87a34",
+   "sd": 0.022685
+  },
+  "Content|Flowers": {
+   "mu": 0.081915,
+   "off": true,
+   "phash": "e24f7ebeb2db",
+   "sd": 0.019115,
+   "why": "too often a look-alike"
+  },
+  "Content|Flying": {
+   "mu": 0.132367,
+   "off": true,
+   "phash": "7b1b483a7961",
+   "sd": 0.02099,
+   "why": "too often a look-alike"
+  },
+  "Content|Food": {
+   "mu": 0.080924,
+   "off": true,
+   "phash": "ad189e131466",
+   "sd": 0.018377,
+   "why": "too often a look-alike"
+  },
+  "Content|Fox": {
+   "mu": 0.092129,
+   "phash": "78d1d1fef019",
+   "sd": 0.020726
+  },
+  "Content|Furniture": {
+   "mu": 0.07299,
+   "off": true,
+   "phash": "5272f79de34d",
+   "sd": 0.021892,
+   "why": "too often a look-alike"
+  },
+  "Content|Ghost": {
+   "mu": 0.118948,
+   "off": true,
+   "phash": "a44121acc96f",
+   "sd": 0.023854,
+   "why": "too often a look-alike"
+  },
+  "Content|Giant": {
+   "mu": 0.133631,
+   "off": true,
+   "phash": "de6e16cf1c43",
+   "sd": 0.024821,
+   "why": "too often a look-alike"
+  },
+  "Content|Group of people": {
+   "mu": 0.11309,
+   "off": true,
+   "phash": "da9fa15f5d24",
+   "sd": 0.01657,
+   "why": "too often a look-alike"
+  },
+  "Content|Gun": {
+   "mu": 0.089037,
+   "phash": "d3ff51c34abe",
+   "sd": 0.024605
+  },
+  "Content|Hat": {
+   "mu": 0.093734,
+   "off": true,
+   "phash": "fca7dfd5c5bb",
+   "sd": 0.020101,
+   "why": "too often a look-alike"
+  },
+  "Content|Helicopter": {
+   "mu": 0.08714,
+   "phash": "6b041caa4ce6",
+   "sd": 0.023861
+  },
+  "Content|Helmet": {
+   "mu": 0.098715,
+   "off": true,
+   "phash": "48cc46f4f226",
+   "sd": 0.021536,
+   "why": "too often a look-alike"
+  },
+  "Content|Horse": {
+   "mu": 0.102876,
+   "phash": "5060f9425434",
+   "sd": 0.019195
+  },
+  "Content|House": {
+   "mu": 0.094006,
+   "off": true,
+   "phash": "8b894dca7e2a",
+   "sd": 0.022975,
+   "why": "too often a look-alike"
+  },
+  "Content|Hug": {
+   "mu": 0.100395,
+   "off": true,
+   "phash": "8171e92df3c9",
+   "sd": 0.022219,
+   "why": "too often a look-alike"
+  },
+  "Content|Insect": {
+   "mu": 0.098521,
+   "phash": "8f213fe35bdc",
+   "sd": 0.020325
+  },
+  "Content|Jewellery": {
+   "mu": 0.077824,
+   "off": true,
+   "phash": "a16ae1a7fce0",
+   "sd": 0.019687,
+   "why": "too often a look-alike"
+  },
+  "Content|King or queen": {
+   "mu": 0.099362,
+   "off": true,
+   "phash": "65b45f808dc1",
+   "sd": 0.024483,
+   "why": "too often a look-alike"
+  },
+  "Content|Kiss": {
+   "mu": 0.103641,
+   "off": true,
+   "phash": "9b0dcbf8a963",
+   "sd": 0.01983,
+   "why": "too often a look-alike"
+  },
+  "Content|Knight": {
+   "mu": 0.092826,
+   "off": true,
+   "phash": "11412e67d7a3",
+   "sd": 0.025786,
+   "why": "too often a look-alike"
+  },
+  "Content|Lantern": {
+   "mu": 0.084871,
+   "off": true,
+   "phash": "fa0fb3ec60da",
+   "sd": 0.024374,
+   "why": "too often a look-alike"
+  },
+  "Content|Laughing": {
+   "mu": 0.10613,
+   "off": true,
+   "phash": "ed65a7db2522",
+   "sd": 0.019296,
+   "why": "too often a look-alike"
+  },
+  "Content|Lighthouse": {
+   "mu": 0.088971,
+   "off": true,
+   "phash": "55c8a213db77",
+   "sd": 0.023148,
+   "why": "too often a look-alike"
+  },
+  "Content|Lightning": {
+   "mu": 0.098947,
+   "off": true,
+   "phash": "64442ad7a97b",
+   "sd": 0.019555,
+   "why": "too often a look-alike"
+  },
+  "Content|Magic": {
+   "mu": 0.118073,
+   "off": true,
+   "phash": "dc8538948680",
+   "sd": 0.023752,
+   "why": "too often a look-alike"
+  },
+  "Content|Mask": {
+   "mu": 0.093712,
+   "off": true,
+   "phash": "80beb290bf7a",
+   "sd": 0.023595,
+   "why": "too often a look-alike"
+  },
+  "Content|Mech": {
+   "mu": 0.118859,
+   "off": true,
+   "phash": "2b82437f5d97",
+   "sd": 0.031245,
+   "why": "too often a look-alike"
+  },
+  "Content|Mermaid": {
+   "mu": 0.093484,
+   "off": true,
+   "phash": "829c8d33a87d",
+   "sd": 0.029963,
+   "why": "too often a look-alike"
+  },
+  "Content|Monster": {
+   "mu": 0.123399,
+   "off": true,
+   "phash": "b8ad39389631",
+   "sd": 0.02479,
+   "why": "too often a look-alike"
+  },
+  "Content|Moon": {
+   "mu": 0.089313,
+   "off": true,
+   "phash": "b598da66ee3d",
+   "sd": 0.021718,
+   "why": "too often a look-alike"
+  },
+  "Content|Motorcycle": {
+   "mu": 0.082714,
+   "phash": "b10a362ab578",
+   "sd": 0.019937
+  },
+  "Content|Musical instrument": {
+   "mu": 0.07999,
+   "off": true,
+   "phash": "338327000c7c",
+   "sd": 0.021711,
+   "why": "too often a look-alike"
+  },
+  "Content|Ninja": {
+   "mu": 0.100388,
+   "off": true,
+   "phash": "401bf43afa22",
+   "sd": 0.028756,
+   "why": "too often a look-alike"
+  },
+  "Content|Octopus": {
+   "mu": 0.112424,
+   "phash": "0757ac42a045",
+   "sd": 0.021776
+  },
+  "Content|Old person": {
+   "mu": 0.086711,
+   "off": true,
+   "phash": "1607863fb43f",
+   "sd": 0.022619,
+   "why": "too often a look-alike"
+  },
+  "Content|Owl": {
+   "mu": 0.088524,
+   "phash": "7ebd9bee4445",
+   "sd": 0.021681
+  },
+  "Content|Phone": {
+   "mu": 0.09073,
+   "off": true,
+   "phash": "ab1dec25e7cd",
+   "sd": 0.018459,
+   "why": "too often a look-alike"
+  },
+  "Content|Pillars": {
+   "mu": 0.08876,
+   "off": true,
+   "phash": "6d025acefbba",
+   "sd": 0.026924,
+   "why": "too often a look-alike"
+  },
+  "Content|Pirate": {
+   "mu": 0.09288,
+   "off": true,
+   "phash": "7c4fe0493f50",
+   "sd": 0.026685,
+   "why": "too often a look-alike"
+  },
+  "Content|Planet": {
+   "mu": 0.092087,
+   "off": true,
+   "phash": "0190ddbeb61a",
+   "sd": 0.02442,
+   "why": "too often a look-alike"
+  },
+  "Content|Police": {
+   "mu": 0.081576,
+   "off": true,
+   "phash": "7fdd6ede91f4",
+   "sd": 0.020985,
+   "why": "too often a look-alike"
+  },
+  "Content|Portrait": {
+   "mu": 0.11187,
+   "off": true,
+   "phash": "de96066ba39d",
+   "sd": 0.020637,
+   "why": "too often a look-alike"
+  },
+  "Content|Potion": {
+   "mu": 0.092753,
+   "off": true,
+   "phash": "6bf27958d4a4",
+   "sd": 0.024606,
+   "why": "too often a look-alike"
+  },
+  "Content|Rabbit": {
+   "mu": 0.090223,
+   "off": true,
+   "phash": "34c7bead42d3",
+   "sd": 0.020584,
+   "why": "too often a look-alike"
+  },
+  "Content|Rain": {
+   "mu": 0.089386,
+   "off": true,
+   "phash": "3d04ef69506e",
+   "sd": 0.026306,
+   "why": "too often a look-alike"
+  },
+  "Content|Reading": {
+   "mu": 0.106817,
+   "off": true,
+   "phash": "54b258e5e7d3",
+   "sd": 0.017409,
+   "why": "too often a look-alike"
+  },
+  "Content|Reflection": {
+   "mu": 0.097705,
+   "off": true,
+   "phash": "7667c61efc17",
+   "sd": 0.024942,
+   "why": "too often a look-alike"
+  },
+  "Content|Riding": {
+   "mu": 0.106775,
+   "off": true,
+   "phash": "b662841ded76",
+   "sd": 0.019511,
+   "why": "too often a look-alike"
+  },
+  "Content|Robot": {
+   "mu": 0.092924,
+   "off": true,
+   "phash": "ee8c76bd45da",
+   "sd": 0.025666,
+   "why": "too often a look-alike"
+  },
+  "Content|Running": {
+   "mu": 0.107205,
+   "off": true,
+   "phash": "32f2da3577ff",
+   "sd": 0.018633,
+   "why": "too often a look-alike"
+  },
+  "Content|Sailing ship": {
+   "mu": 0.075958,
+   "phash": "7d1b0f8cdfbd",
+   "sd": 0.027802
+  },
+  "Content|Samurai": {
+   "mu": 0.085896,
+   "off": true,
+   "phash": "2f4e06f056a0",
+   "sd": 0.032638,
+   "why": "too often a look-alike"
+  },
+  "Content|Scientist": {
+   "mu": 0.098721,
+   "off": true,
+   "phash": "8018904d7d7d",
+   "sd": 0.020422,
+   "why": "too often a look-alike"
+  },
+  "Content|Shield": {
+   "mu": 0.109782,
+   "off": true,
+   "phash": "69a2e471692c",
+   "sd": 0.021289,
+   "why": "too often a look-alike"
+  },
+  "Content|Ship": {
+   "mu": 0.08966,
+   "phash": "7921f570cac2",
+   "sd": 0.025529
+  },
+  "Content|Skeleton": {
+   "mu": 0.084915,
+   "off": true,
+   "phash": "e2d6d7004211",
+   "sd": 0.023392,
+   "why": "too often a look-alike"
+  },
+  "Content|Skyscraper": {
+   "mu": 0.084182,
+   "off": true,
+   "phash": "312a44876ebf",
+   "sd": 0.02242,
+   "why": "too often a look-alike"
+  },
+  "Content|Sleeping": {
+   "mu": 0.104034,
+   "off": true,
+   "phash": "c26f16f09eeb",
+   "sd": 0.020701,
+   "why": "too often a look-alike"
+  },
+  "Content|Smoke": {
+   "mu": 0.104445,
+   "off": true,
+   "phash": "4d81023bcd5b",
+   "sd": 0.019841,
+   "why": "too often a look-alike"
+  },
+  "Content|Snake": {
+   "mu": 0.113887,
+   "phash": "5de1a162dcf3",
+   "sd": 0.018929
+  },
+  "Content|Snowfall": {
+   "mu": 0.091722,
+   "off": true,
+   "phash": "9e4ae940d7c3",
+   "sd": 0.022741,
+   "why": "too often a look-alike"
+  },
+  "Content|Soldier": {
+   "mu": 0.099122,
+   "off": true,
+   "phash": "9022f1eb34ff",
+   "sd": 0.025451,
+   "why": "too often a look-alike"
+  },
+  "Content|Spaceship": {
+   "mu": 0.087475,
+   "phash": "c58ad1acab14",
+   "sd": 0.032395
+  },
+  "Content|Stairs": {
+   "mu": 0.090142,
+   "off": true,
+   "phash": "ca7a42f53811",
+   "sd": 0.021097,
+   "why": "too often a look-alike"
+  },
+  "Content|Stars": {
+   "mu": 0.07031,
+   "off": true,
+   "phash": "d875aaeeaa78",
+   "sd": 0.022002,
+   "why": "too often a look-alike"
+  },
+  "Content|Statue": {
+   "mu": 0.10091,
+   "off": true,
+   "phash": "ceac2b17b692",
+   "sd": 0.02183,
+   "why": "too often a look-alike"
+  },
+  "Content|Storm": {
+   "mu": 0.082488,
+   "off": true,
+   "phash": "1544ab455196",
+   "sd": 0.023302,
+   "why": "too often a look-alike"
+  },
+  "Content|Submarine": {
+   "mu": 0.095034,
+   "phash": "9e43c23f3589",
+   "sd": 0.02633
+  },
+  "Content|Sun": {
+   "mu": 0.090807,
+   "off": true,
+   "phash": "e89547fd1723",
+   "sd": 0.021099,
+   "why": "too often a look-alike"
+  },
+  "Content|Superhero": {
+   "mu": 0.090016,
+   "off": true,
+   "phash": "07dfda2c1996",
+   "sd": 0.027836,
+   "why": "too often a look-alike"
+  },
+  "Content|Swimming": {
+   "mu": 0.093716,
+   "off": true,
+   "phash": "8e7b3a3f5101",
+   "sd": 0.02235,
+   "why": "too often a look-alike"
+  },
+  "Content|Sword": {
+   "mu": 0.116621,
+   "off": true,
+   "phash": "08de031979c2",
+   "sd": 0.021298,
+   "why": "too often a look-alike"
+  },
+  "Content|Talking": {
+   "mu": 0.104868,
+   "off": true,
+   "phash": "d9ef19dc1694",
+   "sd": 0.019954,
+   "why": "too often a look-alike"
+  },
+  "Content|Tank": {
+   "mu": 0.085593,
+   "phash": "bcb74da641d5",
+   "sd": 0.026821
+  },
+  "Content|Tent": {
+   "mu": 0.080633,
+   "off": true,
+   "phash": "22f395fd665e",
+   "sd": 0.024358,
+   "why": "too often a look-alike"
+  },
+  "Content|Throne": {
+   "mu": 0.107476,
+   "off": true,
+   "phash": "624ca3f9c3e9",
+   "sd": 0.025155,
+   "why": "too often a look-alike"
+  },
+  "Content|Tower": {
+   "mu": 0.10609,
+   "off": true,
+   "phash": "38921f8c2449",
+   "sd": 0.021917,
+   "why": "too often a look-alike"
+  },
+  "Content|Train": {
+   "mu": 0.091592,
+   "phash": "2f7d9b5323b2",
+   "sd": 0.023441
+  },
+  "Content|Treasure": {
+   "mu": 0.098589,
+   "off": true,
+   "phash": "f6525b5f5400",
+   "sd": 0.02336,
+   "why": "too often a look-alike"
+  },
+  "Content|Tree": {
+   "mu": 0.077733,
+   "off": true,
+   "phash": "27da675e08ec",
+   "sd": 0.023388,
+   "why": "too often a look-alike"
+  },
+  "Content|Truck": {
+   "mu": 0.077871,
+   "phash": "32cac77fb5cb",
+   "sd": 0.02214
+  },
+  "Content|Umbrella": {
+   "mu": 0.09493,
+   "off": true,
+   "phash": "0a7c5622a2d9",
+   "sd": 0.021125,
+   "why": "too often a look-alike"
+  },
+  "Content|Walking": {
+   "mu": 0.112501,
+   "off": true,
+   "phash": "38928e039ae6",
+   "sd": 0.021185,
+   "why": "too often a look-alike"
+  },
+  "Content|Warrior": {
+   "mu": 0.122467,
+   "off": true,
+   "phash": "aa8aa82835ba",
+   "sd": 0.029817,
+   "why": "too often a look-alike"
+  },
+  "Content|Waves": {
+   "mu": 0.07952,
+   "off": true,
+   "phash": "28802148f25b",
+   "sd": 0.023747,
+   "why": "too often a look-alike"
+  },
+  "Content|Whale": {
+   "mu": 0.094484,
+   "phash": "59963f1b8a9f",
+   "sd": 0.025008
+  },
+  "Content|Windmill": {
+   "mu": 0.09009,
+   "off": true,
+   "phash": "83dc4ea0a1be",
+   "sd": 0.02113,
+   "why": "too often a look-alike"
+  },
+  "Content|Window": {
+   "mu": 0.097739,
+   "off": true,
+   "phash": "5a6f827adb7b",
+   "sd": 0.021909,
+   "why": "too often a look-alike"
+  },
+  "Content|Witch": {
+   "mu": 0.090299,
+   "off": true,
+   "phash": "35e22b6d941d",
+   "sd": 0.031196,
+   "why": "too often a look-alike"
+  },
+  "Content|Wizard": {
+   "mu": 0.103654,
+   "off": true,
+   "phash": "0fd0cf8f4c98",
+   "sd": 0.029625,
+   "why": "too often a look-alike"
+  },
+  "Content|Wolf": {
+   "mu": 0.100424,
+   "phash": "3d9231ba7f38",
+   "sd": 0.019699
+  },
+  "Content|Zombie": {
+   "mu": 0.120917,
+   "off": true,
+   "phash": "921a70d731b0",
+   "sd": 0.024023,
+   "why": "too often a look-alike"
+  },
+  "Environment|Alien planet": {
+   "mu": 0.107966,
+   "off": true,
+   "phash": "7d3a82a5cdf9",
+   "sd": 0.033605,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Alley": {
+   "mu": 0.096133,
+   "off": true,
+   "phash": "f2fbb634f47d",
+   "sd": 0.028494,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Arena": {
+   "mu": 0.104768,
+   "off": true,
+   "phash": "aeeefad41526",
+   "sd": 0.026292,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Battlefield": {
+   "mu": 0.109655,
+   "off": true,
+   "phash": "0af0e68a0bb3",
+   "sd": 0.035712,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Beach": {
+   "mu": 0.092529,
+   "off": true,
+   "phash": "23cfc52f68ae",
+   "sd": 0.025566,
+   "why": "sand flats and dark shores are taken for a beach"
+  },
+  "Environment|Bedroom": {
+   "mu": 0.089684,
+   "off": true,
+   "phash": "8fa66bd7b621",
+   "sd": 0.027863,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Castle": {
+   "mu": 0.09165,
+   "off": true,
+   "phash": "0f0362deadc0",
+   "sd": 0.031789,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Caves": {
+   "mu": 0.101121,
+   "phash": "7375f1ca60c4",
+   "sd": 0.032235
+  },
+  "Environment|Church": {
+   "mu": 0.086834,
+   "off": true,
+   "phash": "960b8a260508",
+   "sd": 0.028418,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|City": {
+   "mu": 0.087341,
+   "off": true,
+   "phash": "27e71b36fc5c",
+   "sd": 0.02877,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Classroom": {
+   "mu": 0.081735,
+   "off": true,
+   "phash": "654ff7d80829",
+   "sd": 0.024305,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Cosmos": {
+   "mu": 0.072963,
+   "off": true,
+   "phash": "a1bb3c4b29da",
+   "sd": 0.02607,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Desert and canyon": {
+   "mu": 0.080681,
+   "phash": "8c4910756eba",
+   "sd": 0.031402
+  },
+  "Environment|Farm": {
+   "mu": 0.067397,
+   "off": true,
+   "phash": "8b31745ab3d1",
+   "sd": 0.032302,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Forest": {
+   "mu": 0.077257,
+   "phash": "ef4f51edff34",
+   "sd": 0.029147
+  },
+  "Environment|Futuristic city": {
+   "mu": 0.091516,
+   "off": true,
+   "phash": "4ddfb43c1d4a",
+   "sd": 0.03683,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Garden": {
+   "mu": 0.080326,
+   "off": true,
+   "phash": "0d82608597b1",
+   "sd": 0.028319,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Harbour": {
+   "mu": 0.081635,
+   "off": true,
+   "phash": "7bd16452d475",
+   "sd": 0.027265,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Industrial": {
+   "mu": 0.070071,
+   "off": true,
+   "phash": "6761eabef65c",
+   "sd": 0.031681,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Interior": {
+   "mu": 0.110445,
+   "off": true,
+   "phash": "86b79d71bd62",
+   "sd": 0.02475,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Island": {
+   "mu": 0.092597,
+   "phash": "9d7a67e61d4f",
+   "sd": 0.029602
+  },
+  "Environment|Jungle": {
+   "mu": 0.076073,
+   "phash": "0d079225b43c",
+   "sd": 0.028352
+  },
+  "Environment|Kitchen": {
+   "mu": 0.077945,
+   "off": true,
+   "phash": "fc4077f05985",
+   "sd": 0.029056,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Laboratory": {
+   "mu": 0.09439,
+   "off": true,
+   "phash": "7e6957ea0411",
+   "sd": 0.026518,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Lake": {
+   "mu": 0.087473,
+   "phash": "dd27bf985292",
+   "sd": 0.027336
+  },
+  "Environment|Library": {
+   "mu": 0.07816,
+   "off": true,
+   "phash": "41bd280e79b3",
+   "sd": 0.02568,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Market": {
+   "mu": 0.083955,
+   "off": true,
+   "phash": "b522e3b054f4",
+   "sd": 0.026569,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Meadow and plain": {
+   "mu": 0.087119,
+   "phash": "f99504954db7",
+   "sd": 0.029516
+  },
+  "Environment|Medieval town": {
+   "mu": 0.059762,
+   "off": true,
+   "phash": "1e966cab7d52",
+   "sd": 0.036012,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Mountains and rocks": {
+   "mu": 0.100169,
+   "phash": "231e9cd9b26c",
+   "sd": 0.025689
+  },
+  "Environment|Office": {
+   "mu": 0.064335,
+   "off": true,
+   "phash": "18d9826658e3",
+   "sd": 0.028892,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Prison": {
+   "mu": 0.089734,
+   "off": true,
+   "phash": "c2696ccec281",
+   "sd": 0.027424,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Railway": {
+   "mu": 0.075977,
+   "off": true,
+   "phash": "40104f424ab2",
+   "sd": 0.030459,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|River": {
+   "mu": 0.086834,
+   "phash": "124d375de359",
+   "sd": 0.02567
+  },
+  "Environment|Road": {
+   "mu": 0.085245,
+   "off": true,
+   "phash": "dcf31e2fa6da",
+   "sd": 0.026952,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Rooftops": {
+   "mu": 0.089395,
+   "off": true,
+   "phash": "07c3d3a714a5",
+   "sd": 0.028914,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Ruins": {
+   "mu": 0.110778,
+   "off": true,
+   "phash": "15bc563448e3",
+   "sd": 0.035872,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Sky and clouds": {
+   "mu": 0.092771,
+   "phash": "b8d6b3e06f83",
+   "sd": 0.023975
+  },
+  "Environment|Snow and ice": {
+   "mu": 0.094964,
+   "phash": "2be3add19a7b",
+   "sd": 0.027145
+  },
+  "Environment|Space station": {
+   "mu": 0.094801,
+   "off": true,
+   "phash": "bb3a443e19b0",
+   "sd": 0.038206,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Spaceship interior": {
+   "mu": 0.089746,
+   "off": true,
+   "phash": "a2593b4a97b9",
+   "sd": 0.038249,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Street": {
+   "mu": 0.078418,
+   "off": true,
+   "phash": "ea3f3749ab56",
+   "sd": 0.028808,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Swamp": {
+   "mu": 0.088201,
+   "phash": "9698708c0741",
+   "sd": 0.0314
+  },
+  "Environment|Tavern": {
+   "mu": 0.086659,
+   "off": true,
+   "phash": "24add4e6b8d8",
+   "sd": 0.027786,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Temple": {
+   "mu": 0.105796,
+   "off": true,
+   "phash": "b797df1d23a3",
+   "sd": 0.031908,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Throne room": {
+   "mu": 0.09337,
+   "off": true,
+   "phash": "d52261e05d84",
+   "sd": 0.039915,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Underwater": {
+   "mu": 0.096993,
+   "phash": "afb8c0ab2d51",
+   "sd": 0.030557
+  },
+  "Environment|Village": {
+   "mu": 0.089961,
+   "off": true,
+   "phash": "23362d7aa1c1",
+   "sd": 0.029138,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Volcano": {
+   "mu": 0.094993,
+   "off": true,
+   "phash": "5216bcbc370b",
+   "sd": 0.027872,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Wasteland": {
+   "mu": 0.111316,
+   "off": true,
+   "phash": "399c442e3dbd",
+   "sd": 0.034418,
+   "why": "dark rooms, buildings and towns are taken for each other"
+  },
+  "Environment|Water and sea": {
+   "mu": 0.092216,
+   "phash": "f99bd554e72d",
+   "sd": 0.027162
+  },
+  "Environment|Waterfall": {
+   "mu": 0.097216,
+   "phash": "34c644a4ba5c",
+   "sd": 0.031843
+  },
+  "Guard|Chart": {
+   "mu": 0.082619,
+   "phash": "538b70ba7c7c",
+   "sd": 0.027956
+  },
+  "Guard|Grid of frames": {
+   "mu": 0.09304,
+   "phash": "d3b200f1dd44",
+   "sd": 0.032496
+  },
+  "Guard|Indoors": {
+   "mu": 0.085145,
+   "phash": "39261083bfbe",
+   "sd": 0.025829
+  },
+  "Guard|Infographic": {
+   "mu": 0.086557,
+   "phash": "67ce1cc6b61c",
+   "sd": 0.045222
+  },
+  "Guard|Map": {
+   "mu": 0.086562,
+   "phash": "55538332c9ae",
+   "sd": 0.023779
+  },
+  "Guard|Text page": {
+   "mu": 0.087801,
+   "phash": "5b8cc4c17664",
+   "sd": 0.029097
+  },
+  "Lighting|Backlight": {
+   "mu": 0.114705,
+   "phash": "579eb30619a6",
+   "sd": 0.028195
+  },
+  "Lighting|Candlelight": {
+   "mu": 0.093124,
+   "phash": "70d3aacad7a4",
+   "sd": 0.033289
+  },
+  "Lighting|Colourful light": {
+   "mu": 0.077126,
+   "phash": "eb10543ef423",
+   "sd": 0.027516
+  },
+  "Lighting|Firelight": {
+   "mu": 0.103427,
+   "phash": "5bb88daf1981",
+   "sd": 0.027383
+  },
+  "Lighting|Fog and haze": {
+   "mu": 0.121154,
+   "phash": "cb261678dda3",
+   "sd": 0.023719
+  },
+  "Lighting|Glow": {
+   "mu": 0.111175,
+   "phash": "c4037a00e704",
+   "sd": 0.029182
+  },
+  "Lighting|God rays": {
+   "mu": 0.10522,
+   "phash": "18a03ce8a162",
+   "sd": 0.026982
+  },
+  "Lighting|Hard shadows": {
+   "mu": 0.126488,
+   "phash": "5809f78fc004",
+   "sd": 0.020164
+  },
+  "Lighting|High key": {
+   "mu": 0.119513,
+   "phash": "a7b6b4f129e4",
+   "sd": 0.019878
+  },
+  "Lighting|Lens flare": {
+   "mu": 0.074437,
+   "phash": "e212e3271e9d",
+   "sd": 0.029012
+  },
+  "Lighting|Low key": {
+   "mu": 0.128376,
+   "phash": "4bfeaa5acf13",
+   "sd": 0.022462
+  },
+  "Lighting|Moonlight": {
+   "mu": 0.11734,
+   "phash": "8b43115ed090",
+   "sd": 0.027081
+  },
+  "Lighting|Neon light": {
+   "mu": 0.079229,
+   "phash": "61589931702d",
+   "sd": 0.025487
+  },
+  "Lighting|Rim light": {
+   "mu": 0.120261,
+   "phash": "780348fd4c30",
+   "sd": 0.021966
+  },
+  "Lighting|Silhouette": {
+   "mu": 0.110535,
+   "phash": "e01ec5f8608c",
+   "sd": 0.02882
+  },
+  "Lighting|Soft light": {
+   "mu": 0.120822,
+   "phash": "1332222a3e9d",
+   "sd": 0.021706
+  },
+  "Lighting|Spotlight": {
+   "mu": 0.08794,
+   "phash": "1fca3f18ad23",
+   "sd": 0.028571
+  },
+  "Lighting|Window light": {
+   "mu": 0.088472,
+   "phash": "767ff78db04a",
+   "sd": 0.026579
+  },
+  "Medium|3D": {
+   "mu": 0.127087,
+   "phash": "9962012f0d5c",
+   "sd": 0.027846
+  },
+  "Medium|Charcoal": {
+   "mu": 0.096112,
+   "phash": "096c320a4661",
+   "sd": 0.029106
+  },
+  "Medium|Collage": {
+   "mu": 0.099173,
+   "phash": "1b29db6bec1a",
+   "sd": 0.026337
+  },
+  "Medium|Digital": {
+   "mu": 0.123302,
+   "phash": "ac79461a9d25",
+   "sd": 0.035763
+  },
+  "Medium|Gouache": {
+   "mu": 0.101417,
+   "phash": "c8a693b9d7fa",
+   "sd": 0.036863
+  },
+  "Medium|Ink": {
+   "mu": 0.111208,
+   "phash": "95b4ffd9b042",
+   "sd": 0.029605
+  },
+  "Medium|Marker": {
+   "mu": 0.10308,
+   "phash": "cd06564d26a8",
+   "sd": 0.038005
+  },
+  "Medium|Oil paint": {
+   "mu": 0.103181,
+   "phash": "dcdc15c0fb18",
+   "sd": 0.024591
+  },
+  "Medium|Pastel": {
+   "mu": 0.102212,
+   "phash": "86b473616a9a",
+   "sd": 0.027687
+  },
+  "Medium|Pencil": {
+   "mu": 0.098859,
+   "phash": "41f26faca686",
+   "sd": 0.032331
+  },
+  "Medium|Photography": {
+   "mu": 0.117321,
+   "phash": "37de16f7809e",
+   "sd": 0.022239
+  },
+  "Medium|Pixel art": {
+   "mu": 0.105846,
+   "phash": "13077d10e8e2",
+   "sd": 0.026852
+  },
+  "Medium|Sculpture": {
+   "mu": 0.112746,
+   "phash": "b76b2b75d887",
+   "sd": 0.022704
+  },
+  "Medium|Watercolour": {
+   "mu": 0.105497,
+   "phash": "367044e4d4bf",
+   "sd": 0.027017
+  },
+  "Mood|Chaotic": {
+   "mu": 0.141059,
+   "off": true,
+   "phash": "990f2ab51490",
+   "sd": 0.020563,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Cozy": {
+   "mu": 0.119477,
+   "off": true,
+   "phash": "7fabfe1a6ef7",
+   "sd": 0.021343,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Dramatic": {
+   "mu": 0.135385,
+   "off": true,
+   "phash": "f226d1cee75d",
+   "sd": 0.019771,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Eerie": {
+   "mu": 0.139436,
+   "phash": "cc25767d6c8f",
+   "sd": 0.022087
+  },
+  "Mood|Epic": {
+   "mu": 0.156747,
+   "off": true,
+   "phash": "7ad2a3baee90",
+   "sd": 0.019999,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Joyful": {
+   "mu": 0.124393,
+   "off": true,
+   "phash": "906d8a35ea04",
+   "sd": 0.019384,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Magical and mysterious": {
+   "mu": 0.12667,
+   "phash": "fe93b533d827",
+   "sd": 0.023837
+  },
+  "Mood|Melancholic": {
+   "mu": 0.131183,
+   "off": true,
+   "phash": "c2502e2e203f",
+   "sd": 0.022228,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Ominous": {
+   "mu": 0.143032,
+   "off": true,
+   "phash": "6a50d4803d5b",
+   "sd": 0.024846,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Peaceful": {
+   "mu": 0.122426,
+   "phash": "6b22ab9edb4b",
+   "sd": 0.021561
+  },
+  "Mood|Romantic": {
+   "mu": 0.126759,
+   "off": true,
+   "phash": "7f4e5f8f11ba",
+   "sd": 0.020881,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Tense": {
+   "mu": 0.144851,
+   "off": true,
+   "phash": "286bb1d0bc11",
+   "sd": 0.020026,
+   "why": "too often wrong; only the calm and the eerie moods held up"
+  },
+  "Mood|Whimsical": {
+   "mu": 0.124855,
+   "phash": "e5a253471dec",
+   "sd": 0.020777
+  },
+  "Perspective|First Person": {
+   "mu": 0.113133,
+   "phash": "913eb43ba18e",
+   "sd": 0.030844
+  },
+  "Perspective|Isometric/Grid": {
+   "mu": 0.104557,
+   "phash": "aa474fd2cc2a",
+   "sd": 0.028438
+  },
+  "Perspective|Side View": {
+   "mu": 0.12803,
+   "phash": "9b538fdcf672",
+   "sd": 0.027129
+  },
+  "Perspective|Third Person": {
+   "mu": 0.144827,
+   "phash": "68d82736c7fa",
+   "sd": 0.030659
+  },
+  "Perspective|Top-Down": {
+   "mu": 0.124149,
+   "phash": "58adc2a8d410",
+   "sd": 0.023957
+  },
+  "Setting|Abstract": {
+   "mu": 0.110803,
+   "phash": "7fb5b3d0c388",
+   "sd": 0.028932
+  },
+  "Setting|Ancient Greece": {
+   "mu": 0.101555,
+   "phash": "0e71c0b5ba8a",
+   "sd": 0.028954
+  },
+  "Setting|Asian": {
+   "mu": 0.120474,
+   "phash": "d3ab5ac68754",
+   "sd": 0.028808
+  },
+  "Setting|Cartoon": {
+   "mu": 0.109512,
+   "phash": "de3da7d0cd5c",
+   "sd": 0.035823
+  },
+  "Setting|Fantasy": {
+   "mu": 0.127299,
+   "phash": "5f403b73775f",
+   "sd": 0.029488
+  },
+  "Setting|Futuristic": {
+   "mu": 0.124682,
+   "phash": "d4abcd078e5d",
+   "sd": 0.031405
+  },
+  "Setting|Horror": {
+   "mu": 0.124746,
+   "phash": "96dcde9def97",
+   "sd": 0.027496
+  },
+  "Setting|Jungle & Ruins": {
+   "mu": 0.084106,
+   "phash": "1dc04e698ee7",
+   "sd": 0.041905
+  },
+  "Setting|Post-Apocalypse": {
+   "mu": 0.123418,
+   "phash": "bc3cbbe7a511",
+   "sd": 0.032782
+  },
+  "Setting|Real World": {
+   "mu": 0.129951,
+   "phash": "7bf762b18c99",
+   "sd": 0.022278
+  },
+  "Setting|Underworld": {
+   "mu": 0.13671,
+   "phash": "aa4dc9455da7",
+   "sd": 0.029195
+  },
+  "Setting|Urban & City": {
+   "mu": 0.108132,
+   "phash": "9e955e7a8d53",
+   "sd": 0.028267
+  },
+  "Setting|War & Army": {
+   "mu": 0.112755,
+   "phash": "5c758ea8264c",
+   "sd": 0.031843
+  },
+  "Shot scale|Close-up": {
+   "mu": 0.131812,
+   "phash": "e26fe8da2685",
+   "sd": 0.030794
+  },
+  "Shot scale|Extreme close-up": {
+   "mu": 0.114495,
+   "off": true,
+   "phash": "5d130a9f6773",
+   "sd": 0.032882,
+   "why": "abstract shapes and textures get it"
+  },
+  "Shot scale|Extreme wide shot": {
+   "mu": 0.12531,
+   "off": true,
+   "phash": "9993328be463",
+   "sd": 0.040437,
+   "why": "plain wide shots with a readable figure get it"
+  },
+  "Shot scale|Full shot": {
+   "mu": 0.14618,
+   "phash": "a90132776ee4",
+   "sd": 0.023657
+  },
+  "Shot scale|Medium shot": {
+   "mu": 0.142692,
+   "phash": "dee470a85323",
+   "sd": 0.027917
+  },
+  "Shot scale|Wide shot": {
+   "mu": 0.128014,
+   "phash": "b59fab4d5c7f",
+   "sd": 0.036572
+  },
+  "Stage|Color key": {
+   "mu": 0.128068,
+   "phash": "892ac7e91789",
+   "sd": 0.040714
+  },
+  "Stage|Final": {
+   "mu": 0.131666,
+   "phash": "9454137602f3",
+   "sd": 0.038702
+  },
+  "Stage|Sketch": {
+   "mu": 0.095811,
+   "phash": "59dafefded4e",
+   "sd": 0.046348
+  },
+  "Stage|Thumbnail sketch": {
+   "mu": 0.097775,
+   "phash": "0e71f45ec51b",
+   "sd": 0.052729
+  },
+  "Stage|Value study": {
+   "mu": 0.113003,
+   "phash": "891e693a02ee",
+   "sd": 0.043681
+  },
+  "Time of day|Blue hour": {
+   "mu": 0.095246,
+   "off": true,
+   "phash": "88a6b5b94359",
+   "sd": 0.027911,
+   "why": "any dark blue picture gets it"
+  },
+  "Time of day|Day": {
+   "mu": 0.122064,
+   "phash": "cf06ecdda714",
+   "sd": 0.021874
+  },
+  "Time of day|Golden hour": {
+   "mu": 0.095545,
+   "off": true,
+   "phash": "c474be56960c",
+   "sd": 0.025277,
+   "t": 2.5,
+   "why": "fire, haze and warm indoor light get it"
+  },
+  "Time of day|Mist and dawn": {
+   "mu": 0.099162,
+   "off": true,
+   "phash": "c41a1ba175f3",
+   "sd": 0.024957,
+   "why": "too often wrong"
+  },
+  "Time of day|Night": {
+   "mu": 0.123109,
+   "phash": "e68a22623119",
+   "sd": 0.026393,
+   "t": 2.6
+  },
+  "Type|Architecture": {
+   "mu": 0.109036,
+   "phash": "47adb7ff13b0",
+   "sd": 0.042784
+  },
+  "Type|Character": {
+   "mu": 0.12095,
+   "phash": "0d964788e946",
+   "sd": 0.044879
+  },
+  "Type|Character lineup": {
+   "mu": 0.12324,
+   "phash": "bac419205a8d",
+   "sd": 0.039198
+  },
+  "Type|Color script": {
+   "mu": 0.12166,
+   "off": true,
+   "phash": "408efbf92319",
+   "sd": 0.041835,
+   "why": "any strip or grid of frames gets it"
+  },
+  "Type|Comic page": {
+   "mu": 0.098306,
+   "phash": "8333ef8a1778",
+   "sd": 0.043528
+  },
+  "Type|Concept art": {
+   "mu": 0.146125,
+   "phash": "305377d14047",
+   "sd": 0.046883
+  },
+  "Type|Costume": {
+   "mu": 0.106751,
+   "off": true,
+   "phash": "5bf49ee78fde",
+   "sd": 0.040676,
+   "why": "character designs and perspective layouts get it"
+  },
+  "Type|Creature": {
+   "mu": 0.120806,
+   "phash": "e60a069d9608",
+   "sd": 0.043501
+  },
+  "Type|Diagram": {
+   "mu": 0.107892,
+   "phash": "f0828308a8c2",
+   "sd": 0.048183
+  },
+  "Type|Environment": {
+   "mu": 0.126577,
+   "phash": "f89d23f6d7bb",
+   "sd": 0.045832
+  },
+  "Type|Expression sheet": {
+   "mu": 0.115567,
+   "off": true,
+   "phash": "02078cefdff9",
+   "sd": 0.037584,
+   "why": "head turnarounds and single portraits get it"
+  },
+  "Type|Graphic design / Typography": {
+   "mu": 0.106193,
+   "phash": "9816418bb49b",
+   "sd": 0.035113
+  },
+  "Type|Interior": {
+   "mu": 0.114614,
+   "phash": "c36555255bc7",
+   "sd": 0.038479
+  },
+  "Type|Keyframe": {
+   "mu": 0.152299,
+   "phash": "389d551cf61a",
+   "sd": 0.03894
+  },
+  "Type|Logo": {
+   "mu": 0.111275,
+   "phash": "d529717b10ec",
+   "sd": 0.031955
+  },
+  "Type|Map": {
+   "mu": 0.102953,
+   "off": true,
+   "phash": "31bf5f7f64ed",
+   "sd": 0.04084,
+   "why": "character designs and perspective layouts get it"
+  },
+  "Type|Prop": {
+   "mu": 0.129935,
+   "phash": "8a1223378745",
+   "sd": 0.045857
+  },
+  "Type|Sketch sheet": {
+   "mu": 0.092397,
+   "phash": "eac217be2ba5",
+   "sd": 0.053032
+  },
+  "Type|Storyboard": {
+   "mu": 0.12243,
+   "phash": "db616c681128",
+   "sd": 0.0426
+  },
+  "Type|Text page": {
+   "mu": 0.106951,
+   "off": true,
+   "phash": "f95b1251fd2f",
+   "sd": 0.04087,
+   "why": "pages with some text get it"
+  },
+  "Type|Turnaround": {
+   "mu": 0.119332,
+   "off": true,
+   "phash": "db5dd6360bfe",
+   "sd": 0.046004,
+   "why": "too often wrong"
+  },
+  "Type|Vehicle": {
+   "mu": 0.106481,
+   "phash": "a212eb4c288a",
+   "sd": 0.047113
+  },
+  "Type|Weapon": {
+   "mu": 0.101059,
+   "phash": "192630df531c",
+   "sd": 0.04772
+  },
+  "Visual style|2D art": {
+   "mu": 0.136554,
+   "off": true,
+   "phash": "346de79ae719",
+   "sd": 0.036171,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|3D realistic": {
+   "mu": 0.114205,
+   "off": true,
+   "phash": "d5aab361be11",
+   "sd": 0.026849,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|3D stylized": {
+   "mu": 0.125367,
+   "off": true,
+   "phash": "5dc20d45c2c2",
+   "sd": 0.03759,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Anime": {
+   "mu": 0.127749,
+   "phash": "f8d9f601ced3",
+   "sd": 0.035187
+  },
+  "Visual style|Art nouveau": {
+   "mu": 0.097943,
+   "off": true,
+   "phash": "2d5e2402f629",
+   "sd": 0.027275,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Black and white": {
+   "mu": 0.111221,
+   "off": true,
+   "phash": "cd8329a67f76",
+   "sd": 0.02259,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Cartoon": {
+   "mu": 0.135197,
+   "off": true,
+   "phash": "8aa9414699bf",
+   "sd": 0.028342,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Cel-shaded": {
+   "mu": 0.118549,
+   "off": true,
+   "phash": "5a165b4dd4d6",
+   "sd": 0.040074,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Comic book": {
+   "mu": 0.100242,
+   "off": true,
+   "phash": "f11b9ab00f1b",
+   "sd": 0.03511,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Flat graphic": {
+   "mu": 0.108819,
+   "off": true,
+   "phash": "8878e633a982",
+   "sd": 0.021104,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Line art": {
+   "mu": 0.121024,
+   "off": true,
+   "phash": "f16d6b7549ff",
+   "sd": 0.026909,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Low poly": {
+   "mu": 0.100528,
+   "off": true,
+   "phash": "b7b2c3f0efe6",
+   "sd": 0.031792,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Minimalist": {
+   "mu": 0.10965,
+   "off": true,
+   "phash": "771927cbc02a",
+   "sd": 0.020215,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Noir": {
+   "mu": 0.105677,
+   "off": true,
+   "phash": "cb7cfaedfb86",
+   "sd": 0.030115,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Painterly": {
+   "mu": 0.136265,
+   "off": true,
+   "phash": "be3a5f3a6b5a",
+   "sd": 0.023354,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Photorealistic": {
+   "mu": 0.129391,
+   "off": true,
+   "phash": "0be9df79f87a",
+   "sd": 0.019931,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Pixel art": {
+   "mu": 0.112176,
+   "off": true,
+   "phash": "e9e5488c7aa3",
+   "sd": 0.026745,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Retro": {
+   "mu": 0.124757,
+   "off": true,
+   "phash": "8422f4eb179b",
+   "sd": 0.021378,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Surreal": {
+   "mu": 0.122717,
+   "off": true,
+   "phash": "90146c9981bc",
+   "sd": 0.025048,
+   "why": "too often wrong; only Anime held up"
+  },
+  "Visual style|Ukiyo-e": {
+   "mu": 0.110077,
+   "off": true,
+   "phash": "17ff2c160d37",
+   "sd": 0.032313,
+   "why": "too often wrong; only Anime held up"
+  }
+ },
+ "model": "mistral-embed-1b"
+}

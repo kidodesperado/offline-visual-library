@@ -1,0 +1,59 @@
+[project]
+name = "vislib"
+version = "0.9.0"
+description = "Offline Visual Library: a private, searchable reference library for artists, on your own PC"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.168,<0.169",
+    "huggingface-hub>=1",
+    "opencv-python-headless>=4.10",
+    "pillow>=12",
+    "pillow-heif>=1.9.0",
+    "pymupdf>=1.26",
+    "pyyaml>=6",
+    "rapidocr>=3.10,<3.11",
+    "starlette>=1.10,<2",
+    "transformers>=5.2",
+    "uvicorn>=0.57,<0.58",
+]
+
+# PyTorch comes in two builds, and a library has one of them: "cuda" (a download of 2.1 GB) for a PC
+# with an NVIDIA card it can use, "cpu" (130 MB) for every other one. The installer chooses; by hand
+# it is `vl uv sync --extra cpu`. What differs between the two is known to vislib/packages.py.
+[project.optional-dependencies]
+cuda = ["torch==2.15.0", "torchvision==0.29.2"]
+cpu = ["torch==2.15.0", "torchvision==0.29.2"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18,<3",
+    "pytest>=8",
+]
+
+[tool.uv]
+# Not installed as a package: the wrappers put app/ on PYTHONPATH, so nothing in the
+# venv holds an absolute path to the code: the whole folder can be moved or copied.
+package = false
+# Windows x64 only: the lock never resolves Linux/macOS wheels.
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+conflicts = [[{ extra = "cuda" }, { extra = "cpu" }]]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", extra = "cuda" }, { index = "pytorch-cpu", extra = "cpu" }]
+torchvision = [{ index = "pytorch-cu132", extra = "cuda" }, { index = "pytorch-cpu", extra = "cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA GPU; skipped without one",
+]

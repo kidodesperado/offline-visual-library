@@ -1,0 +1,43 @@
+# Offline Visual Library: its settings. Paths are relative to this folder.
+# What belongs to this PC (watched folders, copy or move, the size limit set in the app) is in
+# machine.toml, which the app writes itself.
+
+[library]
+name = "Visual Library"
+
+[paths]
+sources = "sources"
+data = "data"
+models = "models"
+runtime = "runtime"
+
+[disk]
+min_free_gb = 10            # nothing is added when less than this would stay free on Windows' own drive
+min_free_other_gb = 1       # the same for a library on any other drive (a copy on a stick, a second disk)
+warn_free_gb = 15           # the app mentions it below this
+budget_gb = 100             # how large the library may grow on Windows' own drive (the app can raise it)
+cache_gb = 3                # rendered pages, previews and exports kept at most
+
+[server]
+host = "127.0.0.1"          # this PC only; the app refuses anything else
+port = 8787                 # the next free one is taken when another program uses it
+
+[workers]
+cpu = 4                     # pictures processed at the same time; lower it if the PC feels slow
+gpu = 1                     # one model at a time on the graphics card; 0: never use it
+
+[thumbs]
+size = 400
+format = "webp"
+
+[models]
+# Folder names under models/ ("vl models list" shows what is there)
+embedding = "mistral-embed-1b"
+captioner = "qwen3-vl-4b-q8"
+ocr = "rapidocr"
+
+[books]
+render_max_px = 3000
+min_region_short_side_px = 200
+min_region_area_frac = 0.04
+low_quality_long_side_px = 800

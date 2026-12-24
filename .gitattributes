@@ -1,0 +1,20 @@
+# The same line ends on every PC: LF, except for the files Windows itself reads.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.zip binary
+
+# Built or generated: not worth a line-by-line diff on GitHub
+app/web/dist/** linguist-generated=true -diff
+app/uv.lock linguist-generated=true
+app/web/package-lock.json linguist-generated=true
+app/vislib/autotag-thresholds.json linguist-generated=true

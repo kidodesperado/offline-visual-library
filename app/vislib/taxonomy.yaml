@@ -1,0 +1,96 @@
+# Visual Library taxonomy: which facets the app shows, and how folder names, file names and
+# data files become tags. Editable by hand; keep every name English. A change applies to files
+# imported after it (vl import); items imported before keep their tags until their files are
+# imported again.
+version: 1
+
+# Facet groups in the order the filter panel shows them: what a picture is, then how it looks
+# and what it shows, then who made it and when. Inside a group the facets keep this order too.
+# A facet that is not listed here still works and appears under "Other".
+groups:
+  Source: [Source]
+  Type: [Type]
+  Stage: [Stage]
+  # the user's own words: any value, added in the detail view or on a selection;
+  # a group of its own with a heading, near the top
+  Tags: [My tags]
+  Look: [Colour, Tonal value, Time of day, Mood, Shot scale, Camera angle, Lighting, Medium, Visual style, Quality]
+  Subject: [Environment, Content, Theme]
+  Credits: [Artist, Director, Developer, Studio, DOP, Production designer, Creator]
+  Release: [Year, Series, Episode, Platform]
+  Games: [Screen category, Genre, Perspective, Setting, UI style]
+  Other: [Section, Collection, Folder, Format]
+
+# The roles of "credits" in an _info.json -> the facet of the people in them. Any other role can
+# be written there too: it is found by the word search, but gives no tag.
+credit_tags:
+  artist: Artist
+  creator: Creator
+  director: Director
+  developer: Developer
+  studio: Studio
+  dop: DOP
+  production_designer: Production designer
+
+sources:
+  books:
+    # Source facet value from the title (case, accents and punctuation ignored): an artbook
+    # when an artbook word is in it, else a reference book when a reference word is, else
+    # an artbook. The book review screen can override it per book.
+    artbook: Artbook
+    reference: Book (reference)
+    # Phrases match whole words. Keep single words out of reference_words unless they never
+    # name a film or a game ("war", "train" and "ocean" do).
+    artbook_words: [art of, artbook, art book, art booklet, design works, sketchbook, sketchbooks, master works,
+                    making of, world of, layout designs, color scripts, portraits]
+    reference_words: [visual history, visual guide, visual guides, visual dictionary, encyclopedia, "how to",
+                      handbook, field guide, reference book, history of the world, science of, natural history,
+                      species guide, warfare, machines of, drawing for, anatomy, color and light, colour and light,
+                      aircraft, aquatic, whales, insects, map art, atlas of, botanical]
+    format_facet: Format
+    # PDF/EPUB metadata that says nothing about the book, left out of the search text:
+    # junk_words anywhere in a value (whole words), junk_values only as the whole value.
+    junk_words: [convert jpg, full page photo, image pdf, indd, microsoft word]
+    junk_values: [unknown, various, untitled, admin, user]
+
+  # Folders of films, series and games, one per title (docs/file-format.md). folder_facet: the
+  # facet of a folder inside the title's folder.
+  films:
+    source: Film
+    type: Film still
+    video_type: Film clip
+    folder_facet: Section             # "Close-ups", "Night scenes"
+  games:
+    source: Game
+    type: Game screen
+    video_type: Game clip
+    folder_facet: Screen category     # "HUD", "Menus"
+
+  folders:
+    # A plain image folder (one [[watch]] kind = "folders" per collection). Every file is
+    # tagged from the folders it sits in; the same picture in several folders is one item
+    # with all their tags.
+    source: Folder
+    collection_facet: Collection
+    folder_facet: Folder              # a folder without a category above it
+    skip_folders: [img, images]       # containers that say nothing about the pictures
+    # A folder named here is a category: the folder inside it is the value
+    # ("Colour/6_Blue/x.jpg" -> Colour: Blue). Matched ignoring case.
+    category_folders:
+      Colour: Colour
+      Color: Colour
+      Tonal value: Tonal value
+      Value: Tonal value
+      Lighting: Lighting
+      Time of day: Time of day
+      Mood: Mood
+      Medium: Medium
+      Environment: Environment
+      Theme: Theme
+    # Folder names as the app shows them, after a numbering prefix ("2_", "07_") is dropped
+    # and "_" becomes a space; matched ignoring case. Names not listed are shown as they are.
+    # For folders named in another language, for example:  Azul: Blue
+    folder_names: {}
+
+# Value renames per facet, for any source: {facet: {source value: shown value}}.
+values: {}
